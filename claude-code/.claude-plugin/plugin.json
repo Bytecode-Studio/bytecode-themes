@@ -1,0 +1,8 @@
+{
+  "name": "bytecode-theme",
+  "version": "1.0.0",
+  "description": "Bytecode Studio theme for the Claude Code desktop app: dark void, bone text, one cyan spark, an animated pixel-art city and stepped corners.",
+  "author": { "name": "Bytecode Studio", "url": "https://bytecodestudio.company" },
+  "homepage": "https://github.com/Bytecode-Studio/bytecode-themes",
+  "license": "MIT"
+}

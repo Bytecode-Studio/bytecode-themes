@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>bytecode-themes · desktop wallpaper · Bytecode Studio</title>
+<meta name="description" content="The animated Windows wallpaper of bytecode-themes: a pixel-art city at night and a terminal typing a Linux cheat sheet. By Bytecode Studio." />
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml" />
+<style>
+@font-face{font-family:"Departure Mono";src:url("../windows/temas/bytecode/fontes/departure-mono-latin-400-normal.ttf")}
+html,body{margin:0;height:100%;background:#030305;overflow:hidden}
+.bc-cena{position:absolute;inset:0;overflow:hidden;background:#030305}
+.bc-cidade{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bc-cena::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(to bottom,rgb(255 255 255/.012) 0 1px,transparent 1px 3px)}
+.cj0{animation:cj 10s steps(1,end) infinite 0s}
+.cj1{animation:cj 24s steps(1,end) infinite -10s}
+.cj2{animation:cj 13s steps(1,end) infinite -4s}
+.cj3{animation:cj 27s steps(1,end) infinite -22s}
+.cj4{animation:cj 20s steps(1,end) infinite -9s}
+.cj5{animation:cj 28s steps(1,end) infinite -24s}
+.cj6{animation:cj 12s steps(1,end) infinite -5s}
+@keyframes cj{0%{opacity:.04}40%{opacity:.22}85%{opacity:.04}}
+.bt{position:absolute;left:0;right:0;top:46%;height:0;font-family:"Departure Mono","JetBrains Mono",Consolas,monospace;font-size:clamp(11px,.7vw,14px);line-height:1.4;color:#f4f1ea;opacity:.85;text-shadow:0 0 10px rgb(244 241 234/.14)}
+.bt-l{position:absolute;left:0;right:0;margin:0 auto;top:-.7em;white-space:pre;opacity:0}
+.bt-p{color:#05f5ff;opacity:.75;display:inline-block;width:2ch;text-shadow:0 0 10px rgb(5 245 255/.45)}
+.bt-t{display:inline-block;vertical-align:top;overflow:hidden;width:0}
+.bt-cm{color:#9a98a8;opacity:.55}
+.bt-c{display:inline-block;vertical-align:top;width:.6em;height:1.15em;margin-top:.12em;background:#05f5ff;box-shadow:0 0 8px rgb(5 245 255/.5);animation:bt-pisca 1.06s steps(1,end) infinite}
+@keyframes bt-pisca{0%{opacity:.85}50%{opacity:0}}
+.bt-l0{width:56ch;animation:bt-v0 735s steps(1,end) infinite}
+@keyframes bt-v0{0%{opacity:1}0.952%{opacity:0}100%{opacity:0}}
+.bt-t0{animation:bt-w0 735s infinite}
+@keyframes bt-w0{0%{width:0;animation-timing-function:steps(1,end)}0%{width:0;animation-timing-function:steps(53,end)}0.252%{width:53ch;animation-timing-function:steps(1,end)}0.847%{width:53ch;animation-timing-function:steps(53,end)}0.905%{width:0}100%{width:0}}
+.bt-l1{width:46ch;animation:bt-v1 735s steps(1,end) infinite}
+@keyframes bt-v1{0%{opacity:0}0.952%{opacity:1}1.905%{opacity:0}100%{opacity:0}}
+.bt-t1{animation:bt-w1 735s infinite}
+@keyframes bt-w1{0%{width:0;animation-timing-function:steps(1,end)}0.952%{width:0;animation-timing-function:steps(43,end)}1.157%{width:43ch;animation-timing-function:steps(1,end)}1.81%{width:43ch;animation-timing-function:steps(43,end)}1.857%{width:0}100%{width:0}}
+.bt-l2{width:45ch;animation:bt-v2 735s steps(1,end) infinite}
+@keyframes bt-v2{0%{opacity:0}1.905%{opacity:1}2.857%{opacity:0}100%{opacity:0}}
+.bt-t2{animation:bt-w2 735s infinite}
+@keyframes bt-w2{0%{width:0;animation-timing-function:steps(1,end)}1.905%{width:0;animation-timing-function:steps(42,end)}2.105%{width:42ch;animation-timing-function:steps(1,end)}2.764%{width:42ch;animation-timing-function:steps(42,end)}2.81%{width:0}100%{width:0}}
+.bt-l3{width:53ch;animation:bt-v3 735s steps(1,end) infinite}
+@keyframes bt-v3{0%{opacity:0}2.857%{opacity:1}3.81%{opacity:0}100%{opacity:0}}
+.bt-t3{animation:bt-w3 735s infinite}
+@keyframes bt-w3{0%{width:0;animation-timing-function:steps(1,end)}2.857%{width:0;animation-timing-function:steps(50,end)}3.095%{width:50ch;animation-timing-function:steps(1,end)}3.707%{width:50ch;animation-timing-function:steps(50,end)}3.762%{width:0}100%{width:0}}
+.bt-l4{width:61ch;animation:bt-v4 735s steps(1,end) infinite}
+@keyframes bt-v4{0%{opacity:0}3.81%{opacity:1}4.762%{opacity:0}100%{opacity:0}}
+.bt-t4{animation:bt-w4 735s infinite}
+@keyframes bt-w4{0%{width:0;animation-timing-function:steps(1,end)}3.81%{width:0;animation-timing-function:steps(58,end)}4.086%{width:58ch;animation-timing-function:steps(1,end)}4.651%{width:58ch;animation-timing-function:steps(58,end)}4.714%{width:0}100%{width:0}}
+.bt-l5{width:63ch;animation:bt-v5 735s steps(1,end) infinite}
+@keyframes bt-v5{0%{opacity:0}4.762%{opacity:1}5.714%{opacity:0}100%{opacity:0}}
+.bt-t5{animation:bt-w5 735s infinite}
+@keyframes bt-w5{0%{width:0;animation-timing-function:steps(1,end)}4.762%{width:0;animation-timing-function:steps(60,end)}5.048%{width:60ch;animation-timing-function:steps(1,end)}5.601%{width:60ch;animation-timing-function:steps(60,end)}5.667%{width:0}100%{width:0}}
+.bt-l6{width:46ch;animation:bt-v6 735s steps(1,end) infinite}
+@keyframes bt-v6{0%{opacity:0}5.714%{opacity:1}6.667%{opacity:0}100%{opacity:0}}
+.bt-t6{animation:bt-w6 735s infinite}
+@keyframes bt-w6{0%{width:0;animation-timing-function:steps(1,end)}5.714%{width:0;animation-timing-function:steps(43,end)}5.919%{width:43ch;animation-timing-function:steps(1,end)}6.572%{width:43ch;animation-timing-function:steps(43,end)}6.619%{width:0}100%{width:0}}
+.bt-l7{width:66ch;animation:bt-v7 735s steps(1,end) infinite}
+@keyframes bt-v7{0%{opacity:0}6.667%{opacity:1}7.619%{opacity:0}100%{opacity:0}}
+.bt-t7{animation:bt-w7 735s infinite}
+@keyframes bt-w7{0%{width:0;animation-timing-function:steps(1,end)}6.667%{width:0;animation-timing-function:steps(63,end)}6.967%{width:63ch;animation-timing-function:steps(1,end)}7.503%{width:63ch;animation-timing-function:steps(63,end)}7.571%{width:0}100%{width:0}}
+.bt-l8{width:61ch;animation:bt-v8 735s steps(1,end) infinite}
+@keyframes bt-v8{0%{opacity:0}7.619%{opacity:1}8.571%{opacity:0}100%{opacity:0}}
+.bt-t8{animation:bt-w8 735s infinite}
+@keyframes bt-w8{0%{width:0;animation-timing-function:steps(1,end)}7.619%{width:0;animation-timing-function:steps(58,end)}7.895%{width:58ch;animation-timing-function:steps(1,end)}8.461%{width:58ch;animation-timing-function:steps(58,end)}8.524%{width:0}100%{width:0}}
+.bt-l9{width:65ch;animation:bt-v9 735s steps(1,end) infinite}
+@keyframes bt-v9{0%{opacity:0}8.571%{opacity:1}9.524%{opacity:0}100%{opacity:0}}
+.bt-t9{animation:bt-w9 735s infinite}
+@keyframes bt-w9{0%{width:0;animation-timing-function:steps(1,end)}8.571%{width:0;animation-timing-function:steps(62,end)}8.867%{width:62ch;animation-timing-function:steps(1,end)}9.409%{width:62ch;animation-timing-function:steps(62,end)}9.476%{width:0}100%{width:0}}
+.bt-l10{width:62ch;animation:bt-v10 735s steps(1,end) infinite}
+@keyframes bt-v10{0%{opacity:0}9.524%{opacity:1}10.476%{opacity:0}100%{opacity:0}}
+.bt-t10{animation:bt-w10 735s infinite}
+@keyframes bt-w10{0%{width:0;animation-timing-function:steps(1,end)}9.524%{width:0;animation-timing-function:steps(59,end)}9.805%{width:59ch;animation-timing-function:steps(1,end)}10.364%{width:59ch;animation-timing-function:steps(59,end)}10.429%{width:0}100%{width:0}}
+.bt-l11{width:60ch;animation:bt-v11 735s steps(1,end) infinite}
+@keyframes bt-v11{0%{opacity:0}10.476%{opacity:1}11.429%{opacity:0}100%{opacity:0}}
+.bt-t11{animation:bt-w11 735s infinite}
+@keyframes bt-w11{0%{width:0;animation-timing-function:steps(1,end)}10.476%{width:0;animation-timing-function:steps(57,end)}10.748%{width:57ch;animation-timing-function:steps(1,end)}11.319%{width:57ch;animation-timing-function:steps(57,end)}11.381%{width:0}100%{width:0}}
+.bt-l12{width:51ch;animation:bt-v12 735s steps(1,end) infinite}
+@keyframes bt-v12{0%{opacity:0}11.429%{opacity:1}12.381%{opacity:0}100%{opacity:0}}
+.bt-t12{animation:bt-w12 735s infinite}
+@keyframes bt-w12{0%{width:0;animation-timing-function:steps(1,end)}11.429%{width:0;animation-timing-function:steps(48,end)}11.657%{width:48ch;animation-timing-function:steps(1,end)}12.281%{width:48ch;animation-timing-function:steps(48,end)}12.333%{width:0}100%{width:0}}
+.bt-l13{width:62ch;animation:bt-v13 735s steps(1,end) infinite}
+@keyframes bt-v13{0%{opacity:0}12.381%{opacity:1}13.333%{opacity:0}100%{opacity:0}}
+.bt-t13{animation:bt-w13 735s infinite}
+@keyframes bt-w13{0%{width:0;animation-timing-function:steps(1,end)}12.381%{width:0;animation-timing-function:steps(59,end)}12.662%{width:59ch;animation-timing-function:steps(1,end)}13.221%{width:59ch;animation-timing-function:steps(59,end)}13.286%{width:0}100%{width:0}}
+.bt-l14{width:49ch;animation:bt-v14 735s steps(1,end) infinite}
+@keyframes bt-v14{0%{opacity:0}13.333%{opacity:1}14.286%{opacity:0}100%{opacity:0}}
+.bt-t14{animation:bt-w14 735s infinite}
+@keyframes bt-w14{0%{width:0;animation-timing-function:steps(1,end)}13.333%{width:0;animation-timing-function:steps(46,end)}13.552%{width:46ch;animation-timing-function:steps(1,end)}14.188%{width:46ch;animation-timing-function:steps(46,end)}14.238%{width:0}100%{width:0}}
+.bt-l15{width:54ch;animation:bt-v15 735s steps(1,end) infinite}
+@keyframes bt-v15{0%{opacity:0}14.286%{opacity:1}15.238%{opacity:0}100%{opacity:0}}
+.bt-t15{animation:bt-w15 735s infinite}
+@keyframes bt-w15{0%{width:0;animation-timing-function:steps(1,end)}14.286%{width:0;animation-timing-function:steps(51,end)}14.529%{width:51ch;animation-timing-function:steps(1,end)}15.135%{width:51ch;animation-timing-function:steps(51,end)}15.19%{width:0}100%{width:0}}
+.bt-l16{width:53ch;animation:bt-v16 735s steps(1,end) infinite}
+@keyframes bt-v16{0%{opacity:0}15.238%{opacity:1}16.19%{opacity:0}100%{opacity:0}}
+.bt-t16{animation:bt-w16 735s infinite}
+@keyframes bt-w16{0%{width:0;animation-timing-function:steps(1,end)}15.238%{width:0;animation-timing-function:steps(50,end)}15.476%{width:50ch;animation-timing-function:steps(1,end)}16.088%{width:50ch;animation-timing-function:steps(50,end)}16.143%{width:0}100%{width:0}}
+.bt-l17{width:63ch;animation:bt-v17 735s steps(1,end) infinite}
+@keyframes bt-v17{0%{opacity:0}16.19%{opacity:1}17.143%{opacity:0}100%{opacity:0}}
+.bt-t17{animation:bt-w17 735s infinite}
+@keyframes bt-w17{0%{width:0;animation-timing-function:steps(1,end)}16.19%{width:0;animation-timing-function:steps(60,end)}16.476%{width:60ch;animation-timing-function:steps(1,end)}17.03%{width:60ch;animation-timing-function:steps(60,end)}17.095%{width:0}100%{width:0}}
+.bt-l18{width:69ch;animation:bt-v18 735s steps(1,end) infinite}
+@keyframes bt-v18{0%{opacity:0}17.143%{opacity:1}18.095%{opacity:0}100%{opacity:0}}
+.bt-t18{animation:bt-w18 735s infinite}
+@keyframes bt-w18{0%{width:0;animation-timing-function:steps(1,end)}17.143%{width:0;animation-timing-function:steps(66,end)}17.457%{width:66ch;animation-timing-function:steps(1,end)}17.976%{width:66ch;animation-timing-function:steps(66,end)}18.048%{width:0}100%{width:0}}
+.bt-l19{width:71ch;animation:bt-v19 735s steps(1,end) infinite}
+@keyframes bt-v19{0%{opacity:0}18.095%{opacity:1}19.048%{opacity:0}100%{opacity:0}}
+.bt-t19{animation:bt-w19 735s infinite}
+@keyframes bt-w19{0%{width:0;animation-timing-function:steps(1,end)}18.095%{width:0;animation-timing-function:steps(68,end)}18.419%{width:68ch;animation-timing-function:steps(1,end)}18.926%{width:68ch;animation-timing-function:steps(68,end)}19%{width:0}100%{width:0}}
+.bt-l20{width:64ch;animation:bt-v20 735s steps(1,end) infinite}
+@keyframes bt-v20{0%{opacity:0}19.048%{opacity:1}20%{opacity:0}100%{opacity:0}}
+.bt-t20{animation:bt-w20 735s infinite}
+@keyframes bt-w20{0%{width:0;animation-timing-function:steps(1,end)}19.048%{width:0;animation-timing-function:steps(61,end)}19.338%{width:61ch;animation-timing-function:steps(1,end)}19.886%{width:61ch;animation-timing-function:steps(61,end)}19.952%{width:0}100%{width:0}}
+.bt-l21{width:69ch;animation:bt-v21 735s steps(1,end) infinite}
+@keyframes bt-v21{0%{opacity:0}20%{opacity:1}20.952%{opacity:0}100%{opacity:0}}
+.bt-t21{animation:bt-w21 735s infinite}
+@keyframes bt-w21{0%{width:0;animation-timing-function:steps(1,end)}20%{width:0;animation-timing-function:steps(66,end)}20.314%{width:66ch;animation-timing-function:steps(1,end)}20.833%{width:66ch;animation-timing-function:steps(66,end)}20.905%{width:0}100%{width:0}}
+.bt-l22{width:62ch;animation:bt-v22 735s steps(1,end) infinite}
+@keyframes bt-v22{0%{opacity:0}20.952%{opacity:1}21.905%{opacity:0}100%{opacity:0}}
+.bt-t22{animation:bt-w22 735s infinite}
+@keyframes bt-w22{0%{width:0;animation-timing-function:steps(1,end)}20.952%{width:0;animation-timing-function:steps(59,end)}21.233%{width:59ch;animation-timing-function:steps(1,end)}21.793%{width:59ch;animation-timing-function:steps(59,end)}21.857%{width:0}100%{width:0}}
+.bt-l23{width:66ch;animation:bt-v23 735s steps(1,end) infinite}
+@keyframes bt-v23{0%{opacity:0}21.905%{opacity:1}22.857%{opacity:0}100%{opacity:0}}
+.bt-t23{animation:bt-w23 735s infinite}
+@keyframes bt-w23{0%{width:0;animation-timing-function:steps(1,end)}21.905%{width:0;animation-timing-function:steps(63,end)}22.205%{width:63ch;animation-timing-function:steps(1,end)}22.741%{width:63ch;animation-timing-function:steps(63,end)}22.81%{width:0}100%{width:0}}
+.bt-l24{width:60ch;animation:bt-v24 735s steps(1,end) infinite}
+@keyframes bt-v24{0%{opacity:0}22.857%{opacity:1}23.81%{opacity:0}100%{opacity:0}}
+.bt-t24{animation:bt-w24 735s infinite}
+@keyframes bt-w24{0%{width:0;animation-timing-function:steps(1,end)}22.857%{width:0;animation-timing-function:steps(57,end)}23.129%{width:57ch;animation-timing-function:steps(1,end)}23.7%{width:57ch;animation-timing-function:steps(57,end)}23.762%{width:0}100%{width:0}}
+.bt-l25{width:56ch;animation:bt-v25 735s steps(1,end) infinite}
+@keyframes bt-v25{0%{opacity:0}23.81%{opacity:1}24.762%{opacity:0}100%{opacity:0}}
+.bt-t25{animation:bt-w25 735s infinite}
+@keyframes bt-w25{0%{width:0;animation-timing-function:steps(1,end)}23.81%{width:0;animation-timing-function:steps(53,end)}24.062%{width:53ch;animation-timing-function:steps(1,end)}24.657%{width:53ch;animation-timing-function:steps(53,end)}24.714%{width:0}100%{width:0}}
+.bt-l26{width:53ch;animation:bt-v26 735s steps(1,end) infinite}
+@keyframes bt-v26{0%{opacity:0}24.762%{opacity:1}25.714%{opacity:0}100%{opacity:0}}
+.bt-t26{animation:bt-w26 735s infinite}
+@keyframes bt-w26{0%{width:0;animation-timing-function:steps(1,end)}24.762%{width:0;animation-timing-function:steps(50,end)}25%{width:50ch;animation-timing-function:steps(1,end)}25.612%{width:50ch;animation-timing-function:steps(50,end)}25.667%{width:0}100%{width:0}}
+.bt-l27{width:54ch;animation:bt-v27 735s steps(1,end) infinite}
+@keyframes bt-v27{0%{opacity:0}25.714%{opacity:1}26.667%{opacity:0}100%{opacity:0}}
+.bt-t27{animation:bt-w27 735s infinite}
+@keyframes bt-w27{0%{width:0;animation-timing-function:steps(1,end)}25.714%{width:0;animation-timing-function:steps(51,end)}25.957%{width:51ch;animation-timing-function:steps(1,end)}26.564%{width:51ch;animation-timing-function:steps(51,end)}26.619%{width:0}100%{width:0}}
+.bt-l28{width:71ch;animation:bt-v28 735s steps(1,end) infinite}
+@keyframes bt-v28{0%{opacity:0}26.667%{opacity:1}27.619%{opacity:0}100%{opacity:0}}
+.bt-t28{animation:bt-w28 735s infinite}
+@keyframes bt-w28{0%{width:0;animation-timing-function:steps(1,end)}26.667%{width:0;animation-timing-function:steps(68,end)}26.99%{width:68ch;animation-timing-function:steps(1,end)}27.497%{width:68ch;animation-timing-function:steps(68,end)}27.571%{width:0}100%{width:0}}
+.bt-l29{width:58ch;animation:bt-v29 735s steps(1,end) infinite}
+@keyframes bt-v29{0%{opacity:0}27.619%{opacity:1}28.571%{opacity:0}100%{opacity:0}}
+.bt-t29{animation:bt-w29 735s infinite}
+@keyframes bt-w29{0%{width:0;animation-timing-function:steps(1,end)}27.619%{width:0;animation-timing-function:steps(55,end)}27.881%{width:55ch;animation-timing-function:steps(1,end)}28.464%{width:55ch;animation-timing-function:steps(55,end)}28.524%{width:0}100%{width:0}}
+.bt-l30{width:69ch;animation:bt-v30 735s steps(1,end) infinite}
+@keyframes bt-v30{0%{opacity:0}28.571%{opacity:1}29.524%{opacity:0}100%{opacity:0}}
+.bt-t30{animation:bt-w30 735s infinite}
+@keyframes bt-w30{0%{width:0;animation-timing-function:steps(1,end)}28.571%{width:0;animation-timing-function:steps(66,end)}28.886%{width:66ch;animation-timing-function:steps(1,end)}29.404%{width:66ch;animation-timing-function:steps(66,end)}29.476%{width:0}100%{width:0}}
+.bt-l31{width:68ch;animation:bt-v31 735s steps(1,end) infinite}
+@keyframes bt-v31{0%{opacity:0}29.524%{opacity:1}30.476%{opacity:0}100%{opacity:0}}
+.bt-t31{animation:bt-w31 735s infinite}
+@keyframes bt-w31{0%{width:0;animation-timing-function:steps(1,end)}29.524%{width:0;animation-timing-function:steps(65,end)}29.833%{width:65ch;animation-timing-function:steps(1,end)}30.358%{width:65ch;animation-timing-function:steps(65,end)}30.429%{width:0}100%{width:0}}
+.bt-l32{width:62ch;animation:bt-v32 735s steps(1,end) infinite}
+@keyframes bt-v32{0%{opacity:0}30.476%{opacity:1}31.429%{opacity:0}100%{opacity:0}}
+.bt-t32{animation:bt-w32 735s infinite}
+@keyframes bt-w32{0%{width:0;animation-timing-function:steps(1,end)}30.476%{width:0;animation-timing-function:steps(59,end)}30.757%{width:59ch;animation-timing-function:steps(1,end)}31.317%{width:59ch;animation-timing-function:steps(59,end)}31.381%{width:0}100%{width:0}}
+.bt-l33{width:55ch;animation:bt-v33 735s steps(1,end) infinite}
+@keyframes bt-v33{0%{opacity:0}31.429%{opacity:1}32.381%{opacity:0}100%{opacity:0}}
+.bt-t33{animation:bt-w33 735s infinite}
+@keyframes bt-w33{0%{width:0;animation-timing-function:steps(1,end)}31.429%{width:0;animation-timing-function:steps(52,end)}31.676%{width:52ch;animation-timing-function:steps(1,end)}32.277%{width:52ch;animation-timing-function:steps(52,end)}32.333%{width:0}100%{width:0}}
+.bt-l34{width:63ch;animation:bt-v34 735s steps(1,end) infinite}
+@keyframes bt-v34{0%{opacity:0}32.381%{opacity:1}33.333%{opacity:0}100%{opacity:0}}
+.bt-t34{animation:bt-w34 735s infinite}
+@keyframes bt-w34{0%{width:0;animation-timing-function:steps(1,end)}32.381%{width:0;animation-timing-function:steps(60,end)}32.667%{width:60ch;animation-timing-function:steps(1,end)}33.22%{width:60ch;animation-timing-function:steps(60,end)}33.286%{width:0}100%{width:0}}
+.bt-l35{width:58ch;animation:bt-v35 735s steps(1,end) infinite}
+@keyframes bt-v35{0%{opacity:0}33.333%{opacity:1}34.286%{opacity:0}100%{opacity:0}}
+.bt-t35{animation:bt-w35 735s infinite}
+@keyframes bt-w35{0%{width:0;animation-timing-function:steps(1,end)}33.333%{width:0;animation-timing-function:steps(55,end)}33.595%{width:55ch;animation-timing-function:steps(1,end)}34.178%{width:55ch;animation-timing-function:steps(55,end)}34.238%{width:0}100%{width:0}}
+.bt-l36{width:58ch;animation:bt-v36 735s steps(1,end) infinite}
+@keyframes bt-v36{0%{opacity:0}34.286%{opacity:1}35.238%{opacity:0}100%{opacity:0}}
+.bt-t36{animation:bt-w36 735s infinite}
+@keyframes bt-w36{0%{width:0;animation-timing-function:steps(1,end)}34.286%{width:0;animation-timing-function:steps(55,end)}34.548%{width:55ch;animation-timing-function:steps(1,end)}35.131%{width:55ch;animation-timing-function:steps(55,end)}35.19%{width:0}100%{width:0}}
+.bt-l37{width:64ch;animation:bt-v37 735s steps(1,end) infinite}
+@keyframes bt-v37{0%{opacity:0}35.238%{opacity:1}36.19%{opacity:0}100%{opacity:0}}
+.bt-t37{animation:bt-w37 735s infinite}
+@keyframes bt-w37{0%{width:0;animation-timing-function:steps(1,end)}35.238%{width:0;animation-timing-function:steps(61,end)}35.529%{width:61ch;animation-timing-function:steps(1,end)}36.076%{width:61ch;animation-timing-function:steps(61,end)}36.143%{width:0}100%{width:0}}
+.bt-l38{width:49ch;animation:bt-v38 735s steps(1,end) infinite}
+@keyframes bt-v38{0%{opacity:0}36.19%{opacity:1}37.143%{opacity:0}100%{opacity:0}}
+.bt-t38{animation:bt-w38 735s infinite}
+@keyframes bt-w38{0%{width:0;animation-timing-function:steps(1,end)}36.19%{width:0;animation-timing-function:steps(46,end)}36.41%{width:46ch;animation-timing-function:steps(1,end)}37.045%{width:46ch;animation-timing-function:steps(46,end)}37.095%{width:0}100%{width:0}}
+.bt-l39{width:61ch;animation:bt-v39 735s steps(1,end) infinite}
+@keyframes bt-v39{0%{opacity:0}37.143%{opacity:1}38.095%{opacity:0}100%{opacity:0}}
+.bt-t39{animation:bt-w39 735s infinite}
+@keyframes bt-w39{0%{width:0;animation-timing-function:steps(1,end)}37.143%{width:0;animation-timing-function:steps(58,end)}37.419%{width:58ch;animation-timing-function:steps(1,end)}37.984%{width:58ch;animation-timing-function:steps(58,end)}38.048%{width:0}100%{width:0}}
+.bt-l40{width:63ch;animation:bt-v40 735s steps(1,end) infinite}
+@keyframes bt-v40{0%{opacity:0}38.095%{opacity:1}39.048%{opacity:0}100%{opacity:0}}
+.bt-t40{animation:bt-w40 735s infinite}
+@keyframes bt-w40{0%{width:0;animation-timing-function:steps(1,end)}38.095%{width:0;animation-timing-function:steps(60,end)}38.381%{width:60ch;animation-timing-function:steps(1,end)}38.935%{width:60ch;animation-timing-function:steps(60,end)}39%{width:0}100%{width:0}}
+.bt-l41{width:49ch;animation:bt-v41 735s steps(1,end) infinite}
+@keyframes bt-v41{0%{opacity:0}39.048%{opacity:1}40%{opacity:0}100%{opacity:0}}
+.bt-t41{animation:bt-w41 735s infinite}
+@keyframes bt-w41{0%{width:0;animation-timing-function:steps(1,end)}39.048%{width:0;animation-timing-function:steps(46,end)}39.267%{width:46ch;animation-timing-function:steps(1,end)}39.902%{width:46ch;animation-timing-function:steps(46,end)}39.952%{width:0}100%{width:0}}
+.bt-l42{width:49ch;animation:bt-v42 735s steps(1,end) infinite}
+@keyframes bt-v42{0%{opacity:0}40%{opacity:1}40.952%{opacity:0}100%{opacity:0}}
+.bt-t42{animation:bt-w42 735s infinite}
+@keyframes bt-w42{0%{width:0;animation-timing-function:steps(1,end)}40%{width:0;animation-timing-function:steps(46,end)}40.219%{width:46ch;animation-timing-function:steps(1,end)}40.855%{width:46ch;animation-timing-function:steps(46,end)}40.905%{width:0}100%{width:0}}
+.bt-l43{width:55ch;animation:bt-v43 735s steps(1,end) infinite}
+@keyframes bt-v43{0%{opacity:0}40.952%{opacity:1}41.905%{opacity:0}100%{opacity:0}}
+.bt-t43{animation:bt-w43 735s infinite}
+@keyframes bt-w43{0%{width:0;animation-timing-function:steps(1,end)}40.952%{width:0;animation-timing-function:steps(52,end)}41.2%{width:52ch;animation-timing-function:steps(1,end)}41.801%{width:52ch;animation-timing-function:steps(52,end)}41.857%{width:0}100%{width:0}}
+.bt-l44{width:57ch;animation:bt-v44 735s steps(1,end) infinite}
+@keyframes bt-v44{0%{opacity:0}41.905%{opacity:1}42.857%{opacity:0}100%{opacity:0}}
+.bt-t44{animation:bt-w44 735s infinite}
+@keyframes bt-w44{0%{width:0;animation-timing-function:steps(1,end)}41.905%{width:0;animation-timing-function:steps(54,end)}42.162%{width:54ch;animation-timing-function:steps(1,end)}42.751%{width:54ch;animation-timing-function:steps(54,end)}42.81%{width:0}100%{width:0}}
+.bt-l45{width:54ch;animation:bt-v45 735s steps(1,end) infinite}
+@keyframes bt-v45{0%{opacity:0}42.857%{opacity:1}43.81%{opacity:0}100%{opacity:0}}
+.bt-t45{animation:bt-w45 735s infinite}
+@keyframes bt-w45{0%{width:0;animation-timing-function:steps(1,end)}42.857%{width:0;animation-timing-function:steps(51,end)}43.1%{width:51ch;animation-timing-function:steps(1,end)}43.706%{width:51ch;animation-timing-function:steps(51,end)}43.762%{width:0}100%{width:0}}
+.bt-l46{width:71ch;animation:bt-v46 735s steps(1,end) infinite}
+@keyframes bt-v46{0%{opacity:0}43.81%{opacity:1}44.762%{opacity:0}100%{opacity:0}}
+.bt-t46{animation:bt-w46 735s infinite}
+@keyframes bt-w46{0%{width:0;animation-timing-function:steps(1,end)}43.81%{width:0;animation-timing-function:steps(68,end)}44.133%{width:68ch;animation-timing-function:steps(1,end)}44.64%{width:68ch;animation-timing-function:steps(68,end)}44.714%{width:0}100%{width:0}}
+.bt-l47{width:49ch;animation:bt-v47 735s steps(1,end) infinite}
+@keyframes bt-v47{0%{opacity:0}44.762%{opacity:1}45.714%{opacity:0}100%{opacity:0}}
+.bt-t47{animation:bt-w47 735s infinite}
+@keyframes bt-w47{0%{width:0;animation-timing-function:steps(1,end)}44.762%{width:0;animation-timing-function:steps(46,end)}44.981%{width:46ch;animation-timing-function:steps(1,end)}45.617%{width:46ch;animation-timing-function:steps(46,end)}45.667%{width:0}100%{width:0}}
+.bt-l48{width:52ch;animation:bt-v48 735s steps(1,end) infinite}
+@keyframes bt-v48{0%{opacity:0}45.714%{opacity:1}46.667%{opacity:0}100%{opacity:0}}
+.bt-t48{animation:bt-w48 735s infinite}
+@keyframes bt-w48{0%{width:0;animation-timing-function:steps(1,end)}45.714%{width:0;animation-timing-function:steps(49,end)}45.948%{width:49ch;animation-timing-function:steps(1,end)}46.566%{width:49ch;animation-timing-function:steps(49,end)}46.619%{width:0}100%{width:0}}
+.bt-l49{width:56ch;animation:bt-v49 735s steps(1,end) infinite}
+@keyframes bt-v49{0%{opacity:0}46.667%{opacity:1}47.619%{opacity:0}100%{opacity:0}}
+.bt-t49{animation:bt-w49 735s infinite}
+@keyframes bt-w49{0%{width:0;animation-timing-function:steps(1,end)}46.667%{width:0;animation-timing-function:steps(53,end)}46.919%{width:53ch;animation-timing-function:steps(1,end)}47.514%{width:53ch;animation-timing-function:steps(53,end)}47.571%{width:0}100%{width:0}}
+.bt-l50{width:43ch;animation:bt-v50 735s steps(1,end) infinite}
+@keyframes bt-v50{0%{opacity:0}47.619%{opacity:1}48.571%{opacity:0}100%{opacity:0}}
+.bt-t50{animation:bt-w50 735s infinite}
+@keyframes bt-w50{0%{width:0;animation-timing-function:steps(1,end)}47.619%{width:0;animation-timing-function:steps(40,end)}47.81%{width:40ch;animation-timing-function:steps(1,end)}48.48%{width:40ch;animation-timing-function:steps(40,end)}48.524%{width:0}100%{width:0}}
+.bt-l51{width:58ch;animation:bt-v51 735s steps(1,end) infinite}
+@keyframes bt-v51{0%{opacity:0}48.571%{opacity:1}49.524%{opacity:0}100%{opacity:0}}
+.bt-t51{animation:bt-w51 735s infinite}
+@keyframes bt-w51{0%{width:0;animation-timing-function:steps(1,end)}48.571%{width:0;animation-timing-function:steps(55,end)}48.833%{width:55ch;animation-timing-function:steps(1,end)}49.416%{width:55ch;animation-timing-function:steps(55,end)}49.476%{width:0}100%{width:0}}
+.bt-l52{width:48ch;animation:bt-v52 735s steps(1,end) infinite}
+@keyframes bt-v52{0%{opacity:0}49.524%{opacity:1}50.476%{opacity:0}100%{opacity:0}}
+.bt-t52{animation:bt-w52 735s infinite}
+@keyframes bt-w52{0%{width:0;animation-timing-function:steps(1,end)}49.524%{width:0;animation-timing-function:steps(45,end)}49.738%{width:45ch;animation-timing-function:steps(1,end)}50.38%{width:45ch;animation-timing-function:steps(45,end)}50.429%{width:0}100%{width:0}}
+.bt-l53{width:46ch;animation:bt-v53 735s steps(1,end) infinite}
+@keyframes bt-v53{0%{opacity:0}50.476%{opacity:1}51.429%{opacity:0}100%{opacity:0}}
+.bt-t53{animation:bt-w53 735s infinite}
+@keyframes bt-w53{0%{width:0;animation-timing-function:steps(1,end)}50.476%{width:0;animation-timing-function:steps(43,end)}50.681%{width:43ch;animation-timing-function:steps(1,end)}51.334%{width:43ch;animation-timing-function:steps(43,end)}51.381%{width:0}100%{width:0}}
+.bt-l54{width:48ch;animation:bt-v54 735s steps(1,end) infinite}
+@keyframes bt-v54{0%{opacity:0}51.429%{opacity:1}52.381%{opacity:0}100%{opacity:0}}
+.bt-t54{animation:bt-w54 735s infinite}
+@keyframes bt-w54{0%{width:0;animation-timing-function:steps(1,end)}51.429%{width:0;animation-timing-function:steps(45,end)}51.643%{width:45ch;animation-timing-function:steps(1,end)}52.284%{width:45ch;animation-timing-function:steps(45,end)}52.333%{width:0}100%{width:0}}
+.bt-l55{width:42ch;animation:bt-v55 735s steps(1,end) infinite}
+@keyframes bt-v55{0%{opacity:0}52.381%{opacity:1}53.333%{opacity:0}100%{opacity:0}}
+.bt-t55{animation:bt-w55 735s infinite}
+@keyframes bt-w55{0%{width:0;animation-timing-function:steps(1,end)}52.381%{width:0;animation-timing-function:steps(39,end)}52.567%{width:39ch;animation-timing-function:steps(1,end)}53.243%{width:39ch;animation-timing-function:steps(39,end)}53.286%{width:0}100%{width:0}}
+.bt-l56{width:36ch;animation:bt-v56 735s steps(1,end) infinite}
+@keyframes bt-v56{0%{opacity:0}53.333%{opacity:1}54.286%{opacity:0}100%{opacity:0}}
+.bt-t56{animation:bt-w56 735s infinite}
+@keyframes bt-w56{0%{width:0;animation-timing-function:steps(1,end)}53.333%{width:0;animation-timing-function:steps(33,end)}53.49%{width:33ch;animation-timing-function:steps(1,end)}54.202%{width:33ch;animation-timing-function:steps(33,end)}54.238%{width:0}100%{width:0}}
+.bt-l57{width:62ch;animation:bt-v57 735s steps(1,end) infinite}
+@keyframes bt-v57{0%{opacity:0}54.286%{opacity:1}55.238%{opacity:0}100%{opacity:0}}
+.bt-t57{animation:bt-w57 735s infinite}
+@keyframes bt-w57{0%{width:0;animation-timing-function:steps(1,end)}54.286%{width:0;animation-timing-function:steps(59,end)}54.567%{width:59ch;animation-timing-function:steps(1,end)}55.126%{width:59ch;animation-timing-function:steps(59,end)}55.19%{width:0}100%{width:0}}
+.bt-l58{width:46ch;animation:bt-v58 735s steps(1,end) infinite}
+@keyframes bt-v58{0%{opacity:0}55.238%{opacity:1}56.19%{opacity:0}100%{opacity:0}}
+.bt-t58{animation:bt-w58 735s infinite}
+@keyframes bt-w58{0%{width:0;animation-timing-function:steps(1,end)}55.238%{width:0;animation-timing-function:steps(43,end)}55.443%{width:43ch;animation-timing-function:steps(1,end)}56.096%{width:43ch;animation-timing-function:steps(43,end)}56.143%{width:0}100%{width:0}}
+.bt-l59{width:40ch;animation:bt-v59 735s steps(1,end) infinite}
+@keyframes bt-v59{0%{opacity:0}56.19%{opacity:1}57.143%{opacity:0}100%{opacity:0}}
+.bt-t59{animation:bt-w59 735s infinite}
+@keyframes bt-w59{0%{width:0;animation-timing-function:steps(1,end)}56.19%{width:0;animation-timing-function:steps(37,end)}56.367%{width:37ch;animation-timing-function:steps(1,end)}57.055%{width:37ch;animation-timing-function:steps(37,end)}57.095%{width:0}100%{width:0}}
+.bt-l60{width:37ch;animation:bt-v60 735s steps(1,end) infinite}
+@keyframes bt-v60{0%{opacity:0}57.143%{opacity:1}58.095%{opacity:0}100%{opacity:0}}
+.bt-t60{animation:bt-w60 735s infinite}
+@keyframes bt-w60{0%{width:0;animation-timing-function:steps(1,end)}57.143%{width:0;animation-timing-function:steps(34,end)}57.305%{width:34ch;animation-timing-function:steps(1,end)}58.011%{width:34ch;animation-timing-function:steps(34,end)}58.048%{width:0}100%{width:0}}
+.bt-l61{width:58ch;animation:bt-v61 735s steps(1,end) infinite}
+@keyframes bt-v61{0%{opacity:0}58.095%{opacity:1}59.048%{opacity:0}100%{opacity:0}}
+.bt-t61{animation:bt-w61 735s infinite}
+@keyframes bt-w61{0%{width:0;animation-timing-function:steps(1,end)}58.095%{width:0;animation-timing-function:steps(55,end)}58.357%{width:55ch;animation-timing-function:steps(1,end)}58.94%{width:55ch;animation-timing-function:steps(55,end)}59%{width:0}100%{width:0}}
+.bt-l62{width:28ch;animation:bt-v62 735s steps(1,end) infinite}
+@keyframes bt-v62{0%{opacity:0}59.048%{opacity:1}60%{opacity:0}100%{opacity:0}}
+.bt-t62{animation:bt-w62 735s infinite}
+@keyframes bt-w62{0%{width:0;animation-timing-function:steps(1,end)}59.048%{width:0;animation-timing-function:steps(25,end)}59.167%{width:25ch;animation-timing-function:steps(1,end)}59.925%{width:25ch;animation-timing-function:steps(25,end)}59.952%{width:0}100%{width:0}}
+.bt-l63{width:37ch;animation:bt-v63 735s steps(1,end) infinite}
+@keyframes bt-v63{0%{opacity:0}60%{opacity:1}60.952%{opacity:0}100%{opacity:0}}
+.bt-t63{animation:bt-w63 735s infinite}
+@keyframes bt-w63{0%{width:0;animation-timing-function:steps(1,end)}60%{width:0;animation-timing-function:steps(34,end)}60.162%{width:34ch;animation-timing-function:steps(1,end)}60.868%{width:34ch;animation-timing-function:steps(34,end)}60.905%{width:0}100%{width:0}}
+.bt-l64{width:52ch;animation:bt-v64 735s steps(1,end) infinite}
+@keyframes bt-v64{0%{opacity:0}60.952%{opacity:1}61.905%{opacity:0}100%{opacity:0}}
+.bt-t64{animation:bt-w64 735s infinite}
+@keyframes bt-w64{0%{width:0;animation-timing-function:steps(1,end)}60.952%{width:0;animation-timing-function:steps(49,end)}61.186%{width:49ch;animation-timing-function:steps(1,end)}61.804%{width:49ch;animation-timing-function:steps(49,end)}61.857%{width:0}100%{width:0}}
+.bt-l65{width:46ch;animation:bt-v65 735s steps(1,end) infinite}
+@keyframes bt-v65{0%{opacity:0}61.905%{opacity:1}62.857%{opacity:0}100%{opacity:0}}
+.bt-t65{animation:bt-w65 735s infinite}
+@keyframes bt-w65{0%{width:0;animation-timing-function:steps(1,end)}61.905%{width:0;animation-timing-function:steps(43,end)}62.11%{width:43ch;animation-timing-function:steps(1,end)}62.763%{width:43ch;animation-timing-function:steps(43,end)}62.81%{width:0}100%{width:0}}
+.bt-l66{width:51ch;animation:bt-v66 735s steps(1,end) infinite}
+@keyframes bt-v66{0%{opacity:0}62.857%{opacity:1}63.81%{opacity:0}100%{opacity:0}}
+.bt-t66{animation:bt-w66 735s infinite}
+@keyframes bt-w66{0%{width:0;animation-timing-function:steps(1,end)}62.857%{width:0;animation-timing-function:steps(48,end)}63.086%{width:48ch;animation-timing-function:steps(1,end)}63.71%{width:48ch;animation-timing-function:steps(48,end)}63.762%{width:0}100%{width:0}}
+.bt-l67{width:65ch;animation:bt-v67 735s steps(1,end) infinite}
+@keyframes bt-v67{0%{opacity:0}63.81%{opacity:1}64.762%{opacity:0}100%{opacity:0}}
+.bt-t67{animation:bt-w67 735s infinite}
+@keyframes bt-w67{0%{width:0;animation-timing-function:steps(1,end)}63.81%{width:0;animation-timing-function:steps(62,end)}64.105%{width:62ch;animation-timing-function:steps(1,end)}64.647%{width:62ch;animation-timing-function:steps(62,end)}64.714%{width:0}100%{width:0}}
+.bt-l68{width:74ch;animation:bt-v68 735s steps(1,end) infinite}
+@keyframes bt-v68{0%{opacity:0}64.762%{opacity:1}65.714%{opacity:0}100%{opacity:0}}
+.bt-t68{animation:bt-w68 735s infinite}
+@keyframes bt-w68{0%{width:0;animation-timing-function:steps(1,end)}64.762%{width:0;animation-timing-function:steps(71,end)}65.1%{width:71ch;animation-timing-function:steps(1,end)}65.589%{width:71ch;animation-timing-function:steps(71,end)}65.667%{width:0}100%{width:0}}
+.bt-l69{width:51ch;animation:bt-v69 735s steps(1,end) infinite}
+@keyframes bt-v69{0%{opacity:0}65.714%{opacity:1}66.667%{opacity:0}100%{opacity:0}}
+.bt-t69{animation:bt-w69 735s infinite}
+@keyframes bt-w69{0%{width:0;animation-timing-function:steps(1,end)}65.714%{width:0;animation-timing-function:steps(48,end)}65.943%{width:48ch;animation-timing-function:steps(1,end)}66.567%{width:48ch;animation-timing-function:steps(48,end)}66.619%{width:0}100%{width:0}}
+.bt-l70{width:55ch;animation:bt-v70 735s steps(1,end) infinite}
+@keyframes bt-v70{0%{opacity:0}66.667%{opacity:1}67.619%{opacity:0}100%{opacity:0}}
+.bt-t70{animation:bt-w70 735s infinite}
+@keyframes bt-w70{0%{width:0;animation-timing-function:steps(1,end)}66.667%{width:0;animation-timing-function:steps(52,end)}66.914%{width:52ch;animation-timing-function:steps(1,end)}67.515%{width:52ch;animation-timing-function:steps(52,end)}67.571%{width:0}100%{width:0}}
+.bt-l71{width:61ch;animation:bt-v71 735s steps(1,end) infinite}
+@keyframes bt-v71{0%{opacity:0}67.619%{opacity:1}68.571%{opacity:0}100%{opacity:0}}
+.bt-t71{animation:bt-w71 735s infinite}
+@keyframes bt-w71{0%{width:0;animation-timing-function:steps(1,end)}67.619%{width:0;animation-timing-function:steps(58,end)}67.895%{width:58ch;animation-timing-function:steps(1,end)}68.461%{width:58ch;animation-timing-function:steps(58,end)}68.524%{width:0}100%{width:0}}
+.bt-l72{width:43ch;animation:bt-v72 735s steps(1,end) infinite}
+@keyframes bt-v72{0%{opacity:0}68.571%{opacity:1}69.524%{opacity:0}100%{opacity:0}}
+.bt-t72{animation:bt-w72 735s infinite}
+@keyframes bt-w72{0%{width:0;animation-timing-function:steps(1,end)}68.571%{width:0;animation-timing-function:steps(40,end)}68.762%{width:40ch;animation-timing-function:steps(1,end)}69.433%{width:40ch;animation-timing-function:steps(40,end)}69.476%{width:0}100%{width:0}}
+.bt-l73{width:76ch;animation:bt-v73 735s steps(1,end) infinite}
+@keyframes bt-v73{0%{opacity:0}69.524%{opacity:1}70.476%{opacity:0}100%{opacity:0}}
+.bt-t73{animation:bt-w73 735s infinite}
+@keyframes bt-w73{0%{width:0;animation-timing-function:steps(1,end)}69.524%{width:0;animation-timing-function:steps(73,end)}69.871%{width:73ch;animation-timing-function:steps(1,end)}70.349%{width:73ch;animation-timing-function:steps(73,end)}70.429%{width:0}100%{width:0}}
+.bt-l74{width:62ch;animation:bt-v74 735s steps(1,end) infinite}
+@keyframes bt-v74{0%{opacity:0}70.476%{opacity:1}71.429%{opacity:0}100%{opacity:0}}
+.bt-t74{animation:bt-w74 735s infinite}
+@keyframes bt-w74{0%{width:0;animation-timing-function:steps(1,end)}70.476%{width:0;animation-timing-function:steps(59,end)}70.757%{width:59ch;animation-timing-function:steps(1,end)}71.317%{width:59ch;animation-timing-function:steps(59,end)}71.381%{width:0}100%{width:0}}
+.bt-l75{width:81ch;animation:bt-v75 735s steps(1,end) infinite}
+@keyframes bt-v75{0%{opacity:0}71.429%{opacity:1}72.381%{opacity:0}100%{opacity:0}}
+.bt-t75{animation:bt-w75 735s infinite}
+@keyframes bt-w75{0%{width:0;animation-timing-function:steps(1,end)}71.429%{width:0;animation-timing-function:steps(78,end)}71.8%{width:78ch;animation-timing-function:steps(1,end)}72.248%{width:78ch;animation-timing-function:steps(78,end)}72.333%{width:0}100%{width:0}}
+.bt-l76{width:55ch;animation:bt-v76 735s steps(1,end) infinite}
+@keyframes bt-v76{0%{opacity:0}72.381%{opacity:1}73.333%{opacity:0}100%{opacity:0}}
+.bt-t76{animation:bt-w76 735s infinite}
+@keyframes bt-w76{0%{width:0;animation-timing-function:steps(1,end)}72.381%{width:0;animation-timing-function:steps(52,end)}72.629%{width:52ch;animation-timing-function:steps(1,end)}73.229%{width:52ch;animation-timing-function:steps(52,end)}73.286%{width:0}100%{width:0}}
+.bt-l77{width:56ch;animation:bt-v77 735s steps(1,end) infinite}
+@keyframes bt-v77{0%{opacity:0}73.333%{opacity:1}74.286%{opacity:0}100%{opacity:0}}
+.bt-t77{animation:bt-w77 735s infinite}
+@keyframes bt-w77{0%{width:0;animation-timing-function:steps(1,end)}73.333%{width:0;animation-timing-function:steps(53,end)}73.586%{width:53ch;animation-timing-function:steps(1,end)}74.18%{width:53ch;animation-timing-function:steps(53,end)}74.238%{width:0}100%{width:0}}
+.bt-l78{width:70ch;animation:bt-v78 735s steps(1,end) infinite}
+@keyframes bt-v78{0%{opacity:0}74.286%{opacity:1}75.238%{opacity:0}100%{opacity:0}}
+.bt-t78{animation:bt-w78 735s infinite}
+@keyframes bt-w78{0%{width:0;animation-timing-function:steps(1,end)}74.286%{width:0;animation-timing-function:steps(67,end)}74.605%{width:67ch;animation-timing-function:steps(1,end)}75.118%{width:67ch;animation-timing-function:steps(67,end)}75.19%{width:0}100%{width:0}}
+.bt-l79{width:54ch;animation:bt-v79 735s steps(1,end) infinite}
+@keyframes bt-v79{0%{opacity:0}75.238%{opacity:1}76.19%{opacity:0}100%{opacity:0}}
+.bt-t79{animation:bt-w79 735s infinite}
+@keyframes bt-w79{0%{width:0;animation-timing-function:steps(1,end)}75.238%{width:0;animation-timing-function:steps(51,end)}75.481%{width:51ch;animation-timing-function:steps(1,end)}76.087%{width:51ch;animation-timing-function:steps(51,end)}76.143%{width:0}100%{width:0}}
+.bt-l80{width:68ch;animation:bt-v80 735s steps(1,end) infinite}
+@keyframes bt-v80{0%{opacity:0}76.19%{opacity:1}77.143%{opacity:0}100%{opacity:0}}
+.bt-t80{animation:bt-w80 735s infinite}
+@keyframes bt-w80{0%{width:0;animation-timing-function:steps(1,end)}76.19%{width:0;animation-timing-function:steps(65,end)}76.5%{width:65ch;animation-timing-function:steps(1,end)}77.024%{width:65ch;animation-timing-function:steps(65,end)}77.095%{width:0}100%{width:0}}
+.bt-l81{width:50ch;animation:bt-v81 735s steps(1,end) infinite}
+@keyframes bt-v81{0%{opacity:0}77.143%{opacity:1}78.095%{opacity:0}100%{opacity:0}}
+.bt-t81{animation:bt-w81 735s infinite}
+@keyframes bt-w81{0%{width:0;animation-timing-function:steps(1,end)}77.143%{width:0;animation-timing-function:steps(47,end)}77.367%{width:47ch;animation-timing-function:steps(1,end)}77.996%{width:47ch;animation-timing-function:steps(47,end)}78.048%{width:0}100%{width:0}}
+.bt-l82{width:51ch;animation:bt-v82 735s steps(1,end) infinite}
+@keyframes bt-v82{0%{opacity:0}78.095%{opacity:1}79.048%{opacity:0}100%{opacity:0}}
+.bt-t82{animation:bt-w82 735s infinite}
+@keyframes bt-w82{0%{width:0;animation-timing-function:steps(1,end)}78.095%{width:0;animation-timing-function:steps(48,end)}78.324%{width:48ch;animation-timing-function:steps(1,end)}78.948%{width:48ch;animation-timing-function:steps(48,end)}79%{width:0}100%{width:0}}
+.bt-l83{width:58ch;animation:bt-v83 735s steps(1,end) infinite}
+@keyframes bt-v83{0%{opacity:0}79.048%{opacity:1}80%{opacity:0}100%{opacity:0}}
+.bt-t83{animation:bt-w83 735s infinite}
+@keyframes bt-w83{0%{width:0;animation-timing-function:steps(1,end)}79.048%{width:0;animation-timing-function:steps(55,end)}79.31%{width:55ch;animation-timing-function:steps(1,end)}79.893%{width:55ch;animation-timing-function:steps(55,end)}79.952%{width:0}100%{width:0}}
+.bt-l84{width:75ch;animation:bt-v84 735s steps(1,end) infinite}
+@keyframes bt-v84{0%{opacity:0}80%{opacity:1}80.952%{opacity:0}100%{opacity:0}}
+.bt-t84{animation:bt-w84 735s infinite}
+@keyframes bt-w84{0%{width:0;animation-timing-function:steps(1,end)}80%{width:0;animation-timing-function:steps(72,end)}80.343%{width:72ch;animation-timing-function:steps(1,end)}80.826%{width:72ch;animation-timing-function:steps(72,end)}80.905%{width:0}100%{width:0}}
+.bt-l85{width:45ch;animation:bt-v85 735s steps(1,end) infinite}
+@keyframes bt-v85{0%{opacity:0}80.952%{opacity:1}81.905%{opacity:0}100%{opacity:0}}
+.bt-t85{animation:bt-w85 735s infinite}
+@keyframes bt-w85{0%{width:0;animation-timing-function:steps(1,end)}80.952%{width:0;animation-timing-function:steps(42,end)}81.152%{width:42ch;animation-timing-function:steps(1,end)}81.811%{width:42ch;animation-timing-function:steps(42,end)}81.857%{width:0}100%{width:0}}
+.bt-l86{width:63ch;animation:bt-v86 735s steps(1,end) infinite}
+@keyframes bt-v86{0%{opacity:0}81.905%{opacity:1}82.857%{opacity:0}100%{opacity:0}}
+.bt-t86{animation:bt-w86 735s infinite}
+@keyframes bt-w86{0%{width:0;animation-timing-function:steps(1,end)}81.905%{width:0;animation-timing-function:steps(60,end)}82.19%{width:60ch;animation-timing-function:steps(1,end)}82.744%{width:60ch;animation-timing-function:steps(60,end)}82.81%{width:0}100%{width:0}}
+.bt-l87{width:52ch;animation:bt-v87 735s steps(1,end) infinite}
+@keyframes bt-v87{0%{opacity:0}82.857%{opacity:1}83.81%{opacity:0}100%{opacity:0}}
+.bt-t87{animation:bt-w87 735s infinite}
+@keyframes bt-w87{0%{width:0;animation-timing-function:steps(1,end)}82.857%{width:0;animation-timing-function:steps(49,end)}83.09%{width:49ch;animation-timing-function:steps(1,end)}83.709%{width:49ch;animation-timing-function:steps(49,end)}83.762%{width:0}100%{width:0}}
+.bt-l88{width:52ch;animation:bt-v88 735s steps(1,end) infinite}
+@keyframes bt-v88{0%{opacity:0}83.81%{opacity:1}84.762%{opacity:0}100%{opacity:0}}
+.bt-t88{animation:bt-w88 735s infinite}
+@keyframes bt-w88{0%{width:0;animation-timing-function:steps(1,end)}83.81%{width:0;animation-timing-function:steps(49,end)}84.043%{width:49ch;animation-timing-function:steps(1,end)}84.661%{width:49ch;animation-timing-function:steps(49,end)}84.714%{width:0}100%{width:0}}
+.bt-l89{width:57ch;animation:bt-v89 735s steps(1,end) infinite}
+@keyframes bt-v89{0%{opacity:0}84.762%{opacity:1}85.714%{opacity:0}100%{opacity:0}}
+.bt-t89{animation:bt-w89 735s infinite}
+@keyframes bt-w89{0%{width:0;animation-timing-function:steps(1,end)}84.762%{width:0;animation-timing-function:steps(54,end)}85.019%{width:54ch;animation-timing-function:steps(1,end)}85.608%{width:54ch;animation-timing-function:steps(54,end)}85.667%{width:0}100%{width:0}}
+.bt-l90{width:41ch;animation:bt-v90 735s steps(1,end) infinite}
+@keyframes bt-v90{0%{opacity:0}85.714%{opacity:1}86.667%{opacity:0}100%{opacity:0}}
+.bt-t90{animation:bt-w90 735s infinite}
+@keyframes bt-w90{0%{width:0;animation-timing-function:steps(1,end)}85.714%{width:0;animation-timing-function:steps(38,end)}85.895%{width:38ch;animation-timing-function:steps(1,end)}86.578%{width:38ch;animation-timing-function:steps(38,end)}86.619%{width:0}100%{width:0}}
+.bt-l91{width:58ch;animation:bt-v91 735s steps(1,end) infinite}
+@keyframes bt-v91{0%{opacity:0}86.667%{opacity:1}87.619%{opacity:0}100%{opacity:0}}
+.bt-t91{animation:bt-w91 735s infinite}
+@keyframes bt-w91{0%{width:0;animation-timing-function:steps(1,end)}86.667%{width:0;animation-timing-function:steps(55,end)}86.929%{width:55ch;animation-timing-function:steps(1,end)}87.512%{width:55ch;animation-timing-function:steps(55,end)}87.571%{width:0}100%{width:0}}
+.bt-l92{width:33ch;animation:bt-v92 735s steps(1,end) infinite}
+@keyframes bt-v92{0%{opacity:0}87.619%{opacity:1}88.571%{opacity:0}100%{opacity:0}}
+.bt-t92{animation:bt-w92 735s infinite}
+@keyframes bt-w92{0%{width:0;animation-timing-function:steps(1,end)}87.619%{width:0;animation-timing-function:steps(30,end)}87.762%{width:30ch;animation-timing-function:steps(1,end)}88.491%{width:30ch;animation-timing-function:steps(30,end)}88.524%{width:0}100%{width:0}}
+.bt-l93{width:37ch;animation:bt-v93 735s steps(1,end) infinite}
+@keyframes bt-v93{0%{opacity:0}88.571%{opacity:1}89.524%{opacity:0}100%{opacity:0}}
+.bt-t93{animation:bt-w93 735s infinite}
+@keyframes bt-w93{0%{width:0;animation-timing-function:steps(1,end)}88.571%{width:0;animation-timing-function:steps(34,end)}88.733%{width:34ch;animation-timing-function:steps(1,end)}89.439%{width:34ch;animation-timing-function:steps(34,end)}89.476%{width:0}100%{width:0}}
+.bt-l94{width:53ch;animation:bt-v94 735s steps(1,end) infinite}
+@keyframes bt-v94{0%{opacity:0}89.524%{opacity:1}90.476%{opacity:0}100%{opacity:0}}
+.bt-t94{animation:bt-w94 735s infinite}
+@keyframes bt-w94{0%{width:0;animation-timing-function:steps(1,end)}89.524%{width:0;animation-timing-function:steps(50,end)}89.762%{width:50ch;animation-timing-function:steps(1,end)}90.374%{width:50ch;animation-timing-function:steps(50,end)}90.429%{width:0}100%{width:0}}
+.bt-l95{width:48ch;animation:bt-v95 735s steps(1,end) infinite}
+@keyframes bt-v95{0%{opacity:0}90.476%{opacity:1}91.429%{opacity:0}100%{opacity:0}}
+.bt-t95{animation:bt-w95 735s infinite}
+@keyframes bt-w95{0%{width:0;animation-timing-function:steps(1,end)}90.476%{width:0;animation-timing-function:steps(45,end)}90.69%{width:45ch;animation-timing-function:steps(1,end)}91.332%{width:45ch;animation-timing-function:steps(45,end)}91.381%{width:0}100%{width:0}}
+.bt-l96{width:71ch;animation:bt-v96 735s steps(1,end) infinite}
+@keyframes bt-v96{0%{opacity:0}91.429%{opacity:1}92.381%{opacity:0}100%{opacity:0}}
+.bt-t96{animation:bt-w96 735s infinite}
+@keyframes bt-w96{0%{width:0;animation-timing-function:steps(1,end)}91.429%{width:0;animation-timing-function:steps(68,end)}91.752%{width:68ch;animation-timing-function:steps(1,end)}92.259%{width:68ch;animation-timing-function:steps(68,end)}92.333%{width:0}100%{width:0}}
+.bt-l97{width:56ch;animation:bt-v97 735s steps(1,end) infinite}
+@keyframes bt-v97{0%{opacity:0}92.381%{opacity:1}93.333%{opacity:0}100%{opacity:0}}
+.bt-t97{animation:bt-w97 735s infinite}
+@keyframes bt-w97{0%{width:0;animation-timing-function:steps(1,end)}92.381%{width:0;animation-timing-function:steps(53,end)}92.633%{width:53ch;animation-timing-function:steps(1,end)}93.228%{width:53ch;animation-timing-function:steps(53,end)}93.286%{width:0}100%{width:0}}
+.bt-l98{width:61ch;animation:bt-v98 735s steps(1,end) infinite}
+@keyframes bt-v98{0%{opacity:0}93.333%{opacity:1}94.286%{opacity:0}100%{opacity:0}}
+.bt-t98{animation:bt-w98 735s infinite}
+@keyframes bt-w98{0%{width:0;animation-timing-function:steps(1,end)}93.333%{width:0;animation-timing-function:steps(58,end)}93.61%{width:58ch;animation-timing-function:steps(1,end)}94.175%{width:58ch;animation-timing-function:steps(58,end)}94.238%{width:0}100%{width:0}}
+.bt-l99{width:43ch;animation:bt-v99 735s steps(1,end) infinite}
+@keyframes bt-v99{0%{opacity:0}94.286%{opacity:1}95.238%{opacity:0}100%{opacity:0}}
+.bt-t99{animation:bt-w99 735s infinite}
+@keyframes bt-w99{0%{width:0;animation-timing-function:steps(1,end)}94.286%{width:0;animation-timing-function:steps(40,end)}94.476%{width:40ch;animation-timing-function:steps(1,end)}95.147%{width:40ch;animation-timing-function:steps(40,end)}95.19%{width:0}100%{width:0}}
+.bt-l100{width:56ch;animation:bt-v100 735s steps(1,end) infinite}
+@keyframes bt-v100{0%{opacity:0}95.238%{opacity:1}96.19%{opacity:0}100%{opacity:0}}
+.bt-t100{animation:bt-w100 735s infinite}
+@keyframes bt-w100{0%{width:0;animation-timing-function:steps(1,end)}95.238%{width:0;animation-timing-function:steps(53,end)}95.49%{width:53ch;animation-timing-function:steps(1,end)}96.085%{width:53ch;animation-timing-function:steps(53,end)}96.143%{width:0}100%{width:0}}
+.bt-l101{width:62ch;animation:bt-v101 735s steps(1,end) infinite}
+@keyframes bt-v101{0%{opacity:0}96.19%{opacity:1}97.143%{opacity:0}100%{opacity:0}}
+.bt-t101{animation:bt-w101 735s infinite}
+@keyframes bt-w101{0%{width:0;animation-timing-function:steps(1,end)}96.19%{width:0;animation-timing-function:steps(59,end)}96.471%{width:59ch;animation-timing-function:steps(1,end)}97.031%{width:59ch;animation-timing-function:steps(59,end)}97.095%{width:0}100%{width:0}}
+.bt-l102{width:59ch;animation:bt-v102 735s steps(1,end) infinite}
+@keyframes bt-v102{0%{opacity:0}97.143%{opacity:1}98.095%{opacity:0}100%{opacity:0}}
+.bt-t102{animation:bt-w102 735s infinite}
+@keyframes bt-w102{0%{width:0;animation-timing-function:steps(1,end)}97.143%{width:0;animation-timing-function:steps(56,end)}97.41%{width:56ch;animation-timing-function:steps(1,end)}97.987%{width:56ch;animation-timing-function:steps(56,end)}98.048%{width:0}100%{width:0}}
+.bt-l103{width:44ch;animation:bt-v103 735s steps(1,end) infinite}
+@keyframes bt-v103{0%{opacity:0}98.095%{opacity:1}99.048%{opacity:0}100%{opacity:0}}
+.bt-t103{animation:bt-w103 735s infinite}
+@keyframes bt-w103{0%{width:0;animation-timing-function:steps(1,end)}98.095%{width:0;animation-timing-function:steps(41,end)}98.29%{width:41ch;animation-timing-function:steps(1,end)}98.955%{width:41ch;animation-timing-function:steps(41,end)}99%{width:0}100%{width:0}}
+.bt-l104{width:53ch;animation:bt-v104 735s steps(1,end) infinite}
+@keyframes bt-v104{0%{opacity:0}99.048%{opacity:1}100%{opacity:0}100%{opacity:0}}
+.bt-t104{animation:bt-w104 735s infinite}
+@keyframes bt-w104{0%{width:0;animation-timing-function:steps(1,end)}99.048%{width:0;animation-timing-function:steps(50,end)}99.286%{width:50ch;animation-timing-function:steps(1,end)}99.898%{width:50ch;animation-timing-function:steps(50,end)}99.952%{width:0}100%{width:0}}
+@media (prefers-reduced-motion: reduce){.bc-cena *{animation:none!important}.bt-l0{opacity:1!important}.bt-t0{width:auto!important}}
+.bc-rotulo{position:fixed;left:16px;bottom:14px;z-index:2;font:12px/1.4 "Departure Mono",ui-monospace,monospace;color:#9a98a8;text-decoration:none;opacity:.7}
+.bc-rotulo b{color:#05f5ff;font-weight:400}
+.bc-rotulo:hover{opacity:1}
+</style>
+</head>
+<body>
+<div class="bc-cena"><svg class="bc-cidade" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges"><path d="M0 900V796H32V820H56V788H60V820H80V836H136V844H200V828H232V772H264V828H344V828H408V796H424V764H428V796H440V804H472V836H480V828H544V836H552V796H584V764H588V796H624V860H648V828H652V860H672V828H752V788H800V788H880V828H904V796H908V828H936V804H976V772H980V804H1016V852H1024V844H1088V852H1096V812H1112V780H1116V812H1128V844H1200V836H1208V828H1288V836H1248V804H1252V836H1296V844H1352V860H1384V804H1392V796H1440V804H1416V772H1420V804H1448V804H1504V780H1528V748H1532V780H1552V820H1568V788H1572V820H1592V780H1624V900Z" fill="#0a0a0f"/><rect x="8" y="808" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj0" x="240" y="832" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="352" y="888" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="416" y="872" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="528" y="848" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="512" y="864" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="592" y="824" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj1" x="608" y="856" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="560" y="888" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="592" y="888" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj2" x="680" y="856" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="712" y="856" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="776" y="800" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="824" y="816" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj3" x="824" y="832" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect class="cj4" x="824" y="880" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="944" y="816" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj5" x="976" y="832" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="992" y="864" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1056" y="864" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1040" y="880" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1104" y="872" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1320" y="888" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1392" y="816" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect class="cj6" x="1424" y="816" width="6" height="6" fill="#9a98a8" opacity=".22"/><rect x="1392" y="880" width="6" height="6" fill="#9a98a8" opacity=".05"/><rect x="1528" y="840" width="6" height="6" fill="#9a98a8" opacity=".05"/></svg><div class="bt"><div class="bt-l bt-l0"><span class="bt-p">$</span><span class="bt-t bt-t0">ls -lah<span class="bt-cm">  # list every file, with sizes in human units</span></span><span class="bt-c"></span></div><div class="bt-l bt-l1"><span class="bt-p">$</span><span class="bt-t bt-t1">cd -<span class="bt-cm">  # jump back to the previous directory</span></span><span class="bt-c"></span></div><div class="bt-l bt-l2"><span class="bt-p">$</span><span class="bt-t bt-t2">pwd<span class="bt-cm">  # print the current working directory</span></span><span class="bt-c"></span></div><div class="bt-l bt-l3"><span class="bt-p">$</span><span class="bt-t bt-t3">tree -L 2<span class="bt-cm">  # show the folder tree, two levels deep</span></span><span class="bt-c"></span></div><div class="bt-l bt-l4"><span class="bt-p">$</span><span class="bt-t bt-t4">mkdir -p src/{lib,test}<span class="bt-cm">  # create nested folders in one go</span></span><span class="bt-c"></span></div><div class="bt-l bt-l5"><span class="bt-p">$</span><span class="bt-t bt-t5">cp -r src/ backup/<span class="bt-cm">  # copy a directory and everything inside</span></span><span class="bt-c"></span></div><div class="bt-l bt-l6"><span class="bt-p">$</span><span class="bt-t bt-t6">mv old.txt new.txt<span class="bt-cm">  # rename or move a file</span></span><span class="bt-c"></span></div><div class="bt-l bt-l7"><span class="bt-p">$</span><span class="bt-t bt-t7">rm -rf build/<span class="bt-cm">  # delete a folder and its contents, no questions</span></span><span class="bt-c"></span></div><div class="bt-l bt-l8"><span class="bt-p">$</span><span class="bt-t bt-t8">ln -s /opt/app/bin/app ~/bin/app<span class="bt-cm">  # create a symbolic link</span></span><span class="bt-c"></span></div><div class="bt-l bt-l9"><span class="bt-p">$</span><span class="bt-t bt-t9">touch notes.md<span class="bt-cm">  # create an empty file or update its timestamp</span></span><span class="bt-c"></span></div><div class="bt-l bt-l10"><span class="bt-p">$</span><span class="bt-t bt-t10">stat file.txt<span class="bt-cm">  # size, permissions and timestamps of a file</span></span><span class="bt-c"></span></div><div class="bt-l bt-l11"><span class="bt-p">$</span><span class="bt-t bt-t11">file image.png<span class="bt-cm">  # detect what kind of file this really is</span></span><span class="bt-c"></span></div><div class="bt-l bt-l12"><span class="bt-p">$</span><span class="bt-t bt-t12">cat -n app.log<span class="bt-cm">  # print a file with line numbers</span></span><span class="bt-c"></span></div><div class="bt-l bt-l13"><span class="bt-p">$</span><span class="bt-t bt-t13">less +F app.log<span class="bt-cm">  # page through a file, following new lines</span></span><span class="bt-c"></span></div><div class="bt-l bt-l14"><span class="bt-p">$</span><span class="bt-t bt-t14">head -n 20 data.csv<span class="bt-cm">  # show the first 20 lines</span></span><span class="bt-c"></span></div><div class="bt-l bt-l15"><span class="bt-p">$</span><span class="bt-t bt-t15">tail -f /var/log/syslog<span class="bt-cm">  # follow a log as it grows</span></span><span class="bt-c"></span></div><div class="bt-l bt-l16"><span class="bt-p">$</span><span class="bt-t bt-t16">wc -l *.py<span class="bt-cm">  # count the lines of every python file</span></span><span class="bt-c"></span></div><div class="bt-l bt-l17"><span class="bt-p">$</span><span class="bt-t bt-t17">diff -u old.conf new.conf<span class="bt-cm">  # compare two files, line by line</span></span><span class="bt-c"></span></div><div class="bt-l bt-l18"><span class="bt-p">$</span><span class="bt-t bt-t18">grep -rn &quot;TODO&quot; src/<span class="bt-cm">  # search text recursively, with line numbers</span></span><span class="bt-c"></span></div><div class="bt-l bt-l19"><span class="bt-p">$</span><span class="bt-t bt-t19">grep -v &quot;^#&quot; config.ini<span class="bt-cm">  # show only the lines that are not comments</span></span><span class="bt-c"></span></div><div class="bt-l bt-l20"><span class="bt-p">$</span><span class="bt-t bt-t20">grep -ic error app.log<span class="bt-cm">  # count matching lines, ignoring case</span></span><span class="bt-c"></span></div><div class="bt-l bt-l21"><span class="bt-p">$</span><span class="bt-t bt-t21">find . -name &quot;*.log&quot; -mtime +7<span class="bt-cm">  # find log files older than 7 days</span></span><span class="bt-c"></span></div><div class="bt-l bt-l22"><span class="bt-p">$</span><span class="bt-t bt-t22">find . -type f -size +100M<span class="bt-cm">  # find files bigger than 100 MB</span></span><span class="bt-c"></span></div><div class="bt-l bt-l23"><span class="bt-p">$</span><span class="bt-t bt-t23">find . -name &quot;*.tmp&quot; -delete<span class="bt-cm">  # find temp files and delete them</span></span><span class="bt-c"></span></div><div class="bt-l bt-l24"><span class="bt-p">$</span><span class="bt-t bt-t24">locate nginx.conf<span class="bt-cm">  # find a file by name, using the index</span></span><span class="bt-c"></span></div><div class="bt-l bt-l25"><span class="bt-p">$</span><span class="bt-t bt-t25">which python3<span class="bt-cm">  # show which binary runs for a command</span></span><span class="bt-c"></span></div><div class="bt-l bt-l26"><span class="bt-p">$</span><span class="bt-t bt-t26">type ll<span class="bt-cm">  # is it an alias, a function or a binary?</span></span><span class="bt-c"></span></div><div class="bt-l bt-l27"><span class="bt-p">$</span><span class="bt-t bt-t27">sort -u names.txt<span class="bt-cm">  # sort lines and drop duplicates</span></span><span class="bt-c"></span></div><div class="bt-l bt-l28"><span class="bt-p">$</span><span class="bt-t bt-t28">sort | uniq -c | sort -rn<span class="bt-cm">  # count repeated lines, most common first</span></span><span class="bt-c"></span></div><div class="bt-l bt-l29"><span class="bt-p">$</span><span class="bt-t bt-t29">cut -d, -f1,3 data.csv<span class="bt-cm">  # pick columns 1 and 3 of a csv</span></span><span class="bt-c"></span></div><div class="bt-l bt-l30"><span class="bt-p">$</span><span class="bt-t bt-t30">awk '{print $1}' access.log<span class="bt-cm">  # print the first field of every line</span></span><span class="bt-c"></span></div><div class="bt-l bt-l31"><span class="bt-p">$</span><span class="bt-t bt-t31">awk -F: '{print $1}' /etc/passwd<span class="bt-cm">  # list every user on the system</span></span><span class="bt-c"></span></div><div class="bt-l bt-l32"><span class="bt-p">$</span><span class="bt-t bt-t32">sed -i 's/foo/bar/g' file.txt<span class="bt-cm">  # replace text inside a file</span></span><span class="bt-c"></span></div><div class="bt-l bt-l33"><span class="bt-p">$</span><span class="bt-t bt-t33">tr 'a-z' 'A-Z' &lt; in.txt<span class="bt-cm">  # convert text to uppercase</span></span><span class="bt-c"></span></div><div class="bt-l bt-l34"><span class="bt-p">$</span><span class="bt-t bt-t34">xargs -n1 curl -O &lt; urls.txt<span class="bt-cm">  # download every url in a list</span></span><span class="bt-c"></span></div><div class="bt-l bt-l35"><span class="bt-p">$</span><span class="bt-t bt-t35">jq '.items[].name' data.json<span class="bt-cm">  # pull fields out of json</span></span><span class="bt-c"></span></div><div class="bt-l bt-l36"><span class="bt-p">$</span><span class="bt-t bt-t36">column -t -s, data.csv<span class="bt-cm">  # pretty print a csv as a table</span></span><span class="bt-c"></span></div><div class="bt-l bt-l37"><span class="bt-p">$</span><span class="bt-t bt-t37">make 2&gt;&amp;1 | tee build.log<span class="bt-cm">  # watch the output and save it too</span></span><span class="bt-c"></span></div><div class="bt-l bt-l38"><span class="bt-p">$</span><span class="bt-t bt-t38">chmod +x deploy.sh<span class="bt-cm">  # make a script executable</span></span><span class="bt-c"></span></div><div class="bt-l bt-l39"><span class="bt-p">$</span><span class="bt-t bt-t39">chmod 644 index.html<span class="bt-cm">  # owner can write, everyone can read</span></span><span class="bt-c"></span></div><div class="bt-l bt-l40"><span class="bt-p">$</span><span class="bt-t bt-t40">chown -R www-data: /var/www<span class="bt-cm">  # give a folder to another user</span></span><span class="bt-c"></span></div><div class="bt-l bt-l41"><span class="bt-p">$</span><span class="bt-t bt-t41">sudo !!<span class="bt-cm">  # run the last command again, as root</span></span><span class="bt-c"></span></div><div class="bt-l bt-l42"><span class="bt-p">$</span><span class="bt-t bt-t42">umask 022<span class="bt-cm">  # default permissions for new files</span></span><span class="bt-c"></span></div><div class="bt-l bt-l43"><span class="bt-p">$</span><span class="bt-t bt-t43">ps aux | grep node<span class="bt-cm">  # find running processes by name</span></span><span class="bt-c"></span></div><div class="bt-l bt-l44"><span class="bt-p">$</span><span class="bt-t bt-t44">htop<span class="bt-cm">  # interactive view of cpu and memory per process</span></span><span class="bt-c"></span></div><div class="bt-l bt-l45"><span class="bt-p">$</span><span class="bt-t bt-t45">kill -9 1234<span class="bt-cm">  # force a process to stop, by its pid</span></span><span class="bt-c"></span></div><div class="bt-l bt-l46"><span class="bt-p">$</span><span class="bt-t bt-t46">pkill -f &quot;python server.py&quot;<span class="bt-cm">  # kill every process matching a pattern</span></span><span class="bt-c"></span></div><div class="bt-l bt-l47"><span class="bt-p">$</span><span class="bt-t bt-t47">jobs<span class="bt-cm">  # list the background jobs of this shell</span></span><span class="bt-c"></span></div><div class="bt-l bt-l48"><span class="bt-p">$</span><span class="bt-t bt-t48">fg %1<span class="bt-cm">  # bring background job 1 back to the front</span></span><span class="bt-c"></span></div><div class="bt-l bt-l49"><span class="bt-p">$</span><span class="bt-t bt-t49">nohup ./run.sh &amp;<span class="bt-cm">  # keep it running after you log out</span></span><span class="bt-c"></span></div><div class="bt-l bt-l50"><span class="bt-p">$</span><span class="bt-t bt-t50">lsof -i :3000<span class="bt-cm">  # who is using port 3000?</span></span><span class="bt-c"></span></div><div class="bt-l bt-l51"><span class="bt-p">$</span><span class="bt-t bt-t51">watch -n 2 df -h<span class="bt-cm">  # run a command again every 2 seconds</span></span><span class="bt-c"></span></div><div class="bt-l bt-l52"><span class="bt-p">$</span><span class="bt-t bt-t52">time make<span class="bt-cm">  # measure how long a command takes</span></span><span class="bt-c"></span></div><div class="bt-l bt-l53"><span class="bt-p">$</span><span class="bt-t bt-t53">uname -a<span class="bt-cm">  # kernel version and architecture</span></span><span class="bt-c"></span></div><div class="bt-l bt-l54"><span class="bt-p">$</span><span class="bt-t bt-t54">uptime<span class="bt-cm">  # time since boot and the system load</span></span><span class="bt-c"></span></div><div class="bt-l bt-l55"><span class="bt-p">$</span><span class="bt-t bt-t55">free -h<span class="bt-cm">  # memory usage, in human units</span></span><span class="bt-c"></span></div><div class="bt-l bt-l56"><span class="bt-p">$</span><span class="bt-t bt-t56">df -h<span class="bt-cm">  # free space on every disk</span></span><span class="bt-c"></span></div><div class="bt-l bt-l57"><span class="bt-p">$</span><span class="bt-t bt-t57">du -sh * | sort -h<span class="bt-cm">  # size of everything here, biggest last</span></span><span class="bt-c"></span></div><div class="bt-l bt-l58"><span class="bt-p">$</span><span class="bt-t bt-t58">ncdu /<span class="bt-cm">  # find out what is eating your disk</span></span><span class="bt-c"></span></div><div class="bt-l bt-l59"><span class="bt-p">$</span><span class="bt-t bt-t59">lscpu<span class="bt-cm">  # cpu model, cores and threads</span></span><span class="bt-c"></span></div><div class="bt-l bt-l60"><span class="bt-p">$</span><span class="bt-t bt-t60">lsblk<span class="bt-cm">  # list disks and partitions</span></span><span class="bt-c"></span></div><div class="bt-l bt-l61"><span class="bt-p">$</span><span class="bt-t bt-t61">cat /etc/os-release<span class="bt-cm">  # which distro and version is this</span></span><span class="bt-c"></span></div><div class="bt-l bt-l62"><span class="bt-p">$</span><span class="bt-t bt-t62">whoami<span class="bt-cm">  # which user am I</span></span><span class="bt-c"></span></div><div class="bt-l bt-l63"><span class="bt-p">$</span><span class="bt-t bt-t63">id<span class="bt-cm">  # your user id and your groups</span></span><span class="bt-c"></span></div><div class="bt-l bt-l64"><span class="bt-p">$</span><span class="bt-t bt-t64">history | grep ssh<span class="bt-cm">  # search your command history</span></span><span class="bt-c"></span></div><div class="bt-l bt-l65"><span class="bt-p">$</span><span class="bt-t bt-t65">ip a<span class="bt-cm">  # network interfaces and ip addresses</span></span><span class="bt-c"></span></div><div class="bt-l bt-l66"><span class="bt-p">$</span><span class="bt-t bt-t66">ping -c 4 example.com<span class="bt-cm">  # check if a host answers</span></span><span class="bt-c"></span></div><div class="bt-l bt-l67"><span class="bt-p">$</span><span class="bt-t bt-t67">curl -I https://example.com<span class="bt-cm">  # fetch only the response headers</span></span><span class="bt-c"></span></div><div class="bt-l bt-l68"><span class="bt-p">$</span><span class="bt-t bt-t68">wget -c https://example.com/big.iso<span class="bt-cm">  # download, resuming if it was cut</span></span><span class="bt-c"></span></div><div class="bt-l bt-l69"><span class="bt-p">$</span><span class="bt-t bt-t69">ss -tulpn<span class="bt-cm">  # listening ports and their processes</span></span><span class="bt-c"></span></div><div class="bt-l bt-l70"><span class="bt-p">$</span><span class="bt-t bt-t70">dig +short example.com<span class="bt-cm">  # look up the ip of a domain</span></span><span class="bt-c"></span></div><div class="bt-l bt-l71"><span class="bt-p">$</span><span class="bt-t bt-t71">traceroute example.com<span class="bt-cm">  # every hop between you and a host</span></span><span class="bt-c"></span></div><div class="bt-l bt-l72"><span class="bt-p">$</span><span class="bt-t bt-t72">nc -zv host 22<span class="bt-cm">  # test if a port is open</span></span><span class="bt-c"></span></div><div class="bt-l bt-l73"><span class="bt-p">$</span><span class="bt-t bt-t73">ssh -L 8080:localhost:80 user@host<span class="bt-cm">  # bring a remote port to your machine</span></span><span class="bt-c"></span></div><div class="bt-l bt-l74"><span class="bt-p">$</span><span class="bt-t bt-t74">scp file.txt user@host:~/<span class="bt-cm">  # copy a file to another machine</span></span><span class="bt-c"></span></div><div class="bt-l bt-l75"><span class="bt-p">$</span><span class="bt-t bt-t75">rsync -avz src/ user@host:/srv/app/<span class="bt-cm">  # sync folders, sending only what changed</span></span><span class="bt-c"></span></div><div class="bt-l bt-l76"><span class="bt-p">$</span><span class="bt-t bt-t76">ssh-keygen -t ed25519<span class="bt-cm">  # generate a new ssh key pair</span></span><span class="bt-c"></span></div><div class="bt-l bt-l77"><span class="bt-p">$</span><span class="bt-t bt-t77">ssh-copy-id user@host<span class="bt-cm">  # install your key on a server</span></span><span class="bt-c"></span></div><div class="bt-l bt-l78"><span class="bt-p">$</span><span class="bt-t bt-t78">tar -czf backup.tar.gz project/<span class="bt-cm">  # compress a folder into a .tar.gz</span></span><span class="bt-c"></span></div><div class="bt-l bt-l79"><span class="bt-p">$</span><span class="bt-t bt-t79">tar -xzf backup.tar.gz<span class="bt-cm">  # extract a .tar.gz archive</span></span><span class="bt-c"></span></div><div class="bt-l bt-l80"><span class="bt-p">$</span><span class="bt-t bt-t80">tar -tzf backup.tar.gz<span class="bt-cm">  # list what is inside, without extracting</span></span><span class="bt-c"></span></div><div class="bt-l bt-l81"><span class="bt-p">$</span><span class="bt-t bt-t81">zip -r site.zip public/<span class="bt-cm">  # create a zip archive</span></span><span class="bt-c"></span></div><div class="bt-l bt-l82"><span class="bt-p">$</span><span class="bt-t bt-t82">unzip -l site.zip<span class="bt-cm">  # list the files inside a zip</span></span><span class="bt-c"></span></div><div class="bt-l bt-l83"><span class="bt-p">$</span><span class="bt-t bt-t83">gzip -9 dump.sql<span class="bt-cm">  # compress a file as much as possible</span></span><span class="bt-c"></span></div><div class="bt-l bt-l84"><span class="bt-p">$</span><span class="bt-t bt-t84">sudo apt update &amp;&amp; sudo apt upgrade<span class="bt-cm">  # refresh and upgrade every package</span></span><span class="bt-c"></span></div><div class="bt-l bt-l85"><span class="bt-p">$</span><span class="bt-t bt-t85">apt search ripgrep<span class="bt-cm">  # search for a package</span></span><span class="bt-c"></span></div><div class="bt-l bt-l86"><span class="bt-p">$</span><span class="bt-t bt-t86">sudo apt install -y htop<span class="bt-cm">  # install a package without asking</span></span><span class="bt-c"></span></div><div class="bt-l bt-l87"><span class="bt-p">$</span><span class="bt-t bt-t87">systemctl status nginx<span class="bt-cm">  # is the service running?</span></span><span class="bt-c"></span></div><div class="bt-l bt-l88"><span class="bt-p">$</span><span class="bt-t bt-t88">sudo systemctl restart nginx<span class="bt-cm">  # restart a service</span></span><span class="bt-c"></span></div><div class="bt-l bt-l89"><span class="bt-p">$</span><span class="bt-t bt-t89">journalctl -u nginx -f<span class="bt-cm">  # follow the logs of a service</span></span><span class="bt-c"></span></div><div class="bt-l bt-l90"><span class="bt-p">$</span><span class="bt-t bt-t90">crontab -e<span class="bt-cm">  # edit your scheduled jobs</span></span><span class="bt-c"></span></div><div class="bt-l bt-l91"><span class="bt-p">$</span><span class="bt-t bt-t91">sudo useradd -m dev<span class="bt-cm">  # create a user with a home folder</span></span><span class="bt-c"></span></div><div class="bt-l bt-l92"><span class="bt-p">$</span><span class="bt-t bt-t92">passwd<span class="bt-cm">  # change your password</span></span><span class="bt-c"></span></div><div class="bt-l bt-l93"><span class="bt-p">$</span><span class="bt-t bt-t93">su - dev<span class="bt-cm">  # switch to another user</span></span><span class="bt-c"></span></div><div class="bt-l bt-l94"><span class="bt-p">$</span><span class="bt-t bt-t94">sudo fdisk -l<span class="bt-cm">  # list the partitions of every disk</span></span><span class="bt-c"></span></div><div class="bt-l bt-l95"><span class="bt-p">$</span><span class="bt-t bt-t95">mount | column -t<span class="bt-cm">  # show mounted filesystems</span></span><span class="bt-c"></span></div><div class="bt-l bt-l96"><span class="bt-p">$</span><span class="bt-t bt-t96">sudo dd if=os.iso of=/dev/sdb bs=4M<span class="bt-cm">  # write an image to a usb drive</span></span><span class="bt-c"></span></div><div class="bt-l bt-l97"><span class="bt-p">$</span><span class="bt-t bt-t97">alias ll='ls -lah'<span class="bt-cm">  # a short name for a long command</span></span><span class="bt-c"></span></div><div class="bt-l bt-l98"><span class="bt-p">$</span><span class="bt-t bt-t98">export PATH=&quot;$HOME/bin:$PATH&quot;<span class="bt-cm">  # add a folder to your path</span></span><span class="bt-c"></span></div><div class="bt-l bt-l99"><span class="bt-p">$</span><span class="bt-t bt-t99">echo $?<span class="bt-cm">  # exit code of the last command</span></span><span class="bt-c"></span></div><div class="bt-l bt-l100"><span class="bt-p">$</span><span class="bt-t bt-t100">make &amp;&amp; ./app<span class="bt-cm">  # run the app only if the build worked</span></span><span class="bt-c"></span></div><div class="bt-l bt-l101"><span class="bt-p">$</span><span class="bt-t bt-t101">./run.sh &gt; out.log 2&gt;&amp;1<span class="bt-cm">  # save output and errors to a file</span></span><span class="bt-c"></span></div><div class="bt-l bt-l102"><span class="bt-p">$</span><span class="bt-t bt-t102">cd !$<span class="bt-cm">  # reuse the last argument of the previous command</span></span><span class="bt-c"></span></div><div class="bt-l bt-l103"><span class="bt-p">$</span><span class="bt-t bt-t103">man tar<span class="bt-cm">  # read the manual of any command</span></span><span class="bt-c"></span></div><div class="bt-l bt-l104"><span class="bt-p">$</span><span class="bt-t bt-t104">tldr tar<span class="bt-cm">  # short, practical examples of a command</span></span><span class="bt-c"></span></div></div></div>
+<a class="bc-rotulo" href="https://github.com/Bytecode-Studio/bytecode-themes"><b>&gt;</b> bytecode-themes · Windows wallpaper</a>
+</body>
+</html>

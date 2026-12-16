@@ -1,0 +1,51 @@
+; Tema base do Windows na cara da Bytecode: modo escuro, cor de destaque Faísca, papel de parede e cursores de pixel.
+; {{PASTA}} é trocado pela pasta instalada (%LOCALAPPDATA%\bytecode-themes\temas\bytecode) pelo aplicar-tema.ps1.
+
+[Theme]
+DisplayName=Bytecode
+ThemeId={6F1C0A51-7B3E-4E2B-9C1A-B17EC0DE2026}
+
+[Control Panel\Desktop]
+Wallpaper={{PASTA}}\papel-de-parede.png
+TileWallpaper=0
+WallpaperStyle=10
+Pattern=
+
+[Control Panel\Cursors]
+DefaultValue=Bytecode
+Arrow={{PASTA}}\cursores\bytecode-seta.cur
+Hand={{PASTA}}\cursores\bytecode-mao.cur
+IBeam={{PASTA}}\cursores\bytecode-texto.cur
+Wait={{PASTA}}\cursores\bytecode-ocupado.ani
+AppStarting={{PASTA}}\cursores\bytecode-iniciando.ani
+Help=%SystemRoot%\cursors\aero_helpsel.cur
+Crosshair=
+NWPen=%SystemRoot%\cursors\aero_pen.cur
+No=%SystemRoot%\cursors\aero_unavail.cur
+SizeNS=%SystemRoot%\cursors\aero_ns.cur
+SizeWE=%SystemRoot%\cursors\aero_ew.cur
+SizeNWSE=%SystemRoot%\cursors\aero_nwse.cur
+SizeNESW=%SystemRoot%\cursors\aero_nesw.cur
+SizeAll=%SystemRoot%\cursors\aero_move.cur
+UpArrow=%SystemRoot%\cursors\aero_up.cur
+Pin=%SystemRoot%\cursors\aero_pin.cur
+Person=%SystemRoot%\cursors\aero_person.cur
+
+[VisualStyles]
+Path=%SystemRoot%\resources\themes\Aero\Aero.msstyles
+ColorStyle=NormalColor
+Size=NormalSize
+AutoColorization=0
+ColorizationColor=0XC405F5FF
+SystemMode=Dark
+AppMode=Dark
+VisualStyleVersion=10
+
+[boot]
+SCRNSAVE.EXE=
+
+[MasterThemeSelector]
+MTSM=RJSPBS
+
+[Sounds]
+SchemeName=

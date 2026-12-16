@@ -1,0 +1,15 @@
+id: "@bytecode/desktop"
+metadata:
+  displayName: Bytecode
+  description: Dock estilo Mac e barra superior com a cara da Bytecode Studio. Vazio escuro, texto osso, uma faísca ciano, cantos em degrau de pixel.
+  tags:
+    - weg
+    - toolbar
+    - bytecode
+    - pixel
+styles:
+  "@seelen/weg": !include styles/dock.scss
+  "@seelen/fancy-toolbar": !include styles/barra.scss
+  "@seelen/tooltip": !include styles/dica.scss
+# cores e moldura de pixel para todos os widgets (barra, dock, menus e popups)
+sharedStyles: !include styles/compartilhado.scss

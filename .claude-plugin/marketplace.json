@@ -1,0 +1,13 @@
+{
+  "name": "bytecode-themes",
+  "owner": {
+    "name": "Bytecode Studio"
+  },
+  "plugins": [
+    {
+      "name": "bytecode-theme",
+      "source": "./claude-code",
+      "description": "Bytecode Studio theme for the Claude Code desktop app: dark void, bone text, one cyan spark, an animated pixel-art city and stepped corners."
+    }
+  ]
+}

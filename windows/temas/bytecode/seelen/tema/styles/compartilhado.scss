@@ -1,0 +1,86 @@
+// Paleta da Bytecode Studio: fundo Vazio, texto Osso, UMA faísca ciano.
+// Vale para todos os widgets do Seelen: barra, dock, menus, popups e dicas.
+
+:root {
+  --bc-void: #07070b;
+  --bc-carvao: #0e0e15;
+  --bc-grafite: #16161f;
+  --bc-chumbo: #262633;
+  --bc-nevoa: #9a98a8;
+  --bc-osso: #f4f1ea;
+  --bc-faisca: #05f5ff;
+  --bc-ambar: #ffb22e;
+  --bc-violeta: #8b5cff;
+
+  --bc-f-pixel: "Departure Mono", "JetBrains Mono", ui-monospace, monospace;
+  --bc-f-texto: "Space Grotesk", "Segoe UI Variable", system-ui, sans-serif;
+  --bc-f-mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, monospace;
+
+  // moldura com cantos em degrau (o "cartucho"): borda Chumbo, miolo Carvão. Use com border-image.
+  --bc-moldura: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M0 8H4V4H8V0H16V4H20V8H24V16H20V20H16V24H8V20H4V16H0Z' fill='%23262633'/%3E%3Cpath d='M1 9H5V5H9V1H15V5H19V9H23V15H19V19H15V23H9V19H5V15H1Z' fill='%230e0e15' fill-opacity='0.94'/%3E%3C/svg%3E");
+  // a mesma moldura, mais transparente (dock)
+  --bc-moldura-vidro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' shape-rendering='crispEdges'%3E%3Cpath d='M0 8H4V4H8V0H16V4H20V8H24V16H20V20H16V24H8V20H4V16H0Z' fill='%23262633'/%3E%3Cpath d='M1 9H5V5H9V1H15V5H19V9H23V15H19V19H15V23H9V19H5V15H1Z' fill='%2307070b' fill-opacity='0.78'/%3E%3C/svg%3E");
+  // recorte em degrau pequeno, para botões e itens
+  --bc-cantos: polygon(
+    0 4px, 2px 4px, 2px 2px, 4px 2px, 4px 0,
+    calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%,
+    4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px)
+  );
+
+  // cores padrão do Seelen trocadas pela paleta
+  --slu-std-fg-color: var(--bc-osso);
+  --slu-std-fg-secondary-color: #cdcad6;
+  --slu-std-fg-muted-color: var(--bc-nevoa);
+  --slu-std-fg-disabled-color: #5c5a6a;
+
+  --slu-std-bg-dark-color: var(--bc-void);
+  --slu-std-bg-color: var(--bc-carvao);
+  --slu-std-bg-light-color: var(--bc-grafite);
+
+  --slu-std-ui-color: var(--bc-faisca);
+  --slu-std-ui-fg-color: var(--bc-void);
+  --slu-std-ui-hover-color: #7afbff;
+  --slu-std-ui-hover-overlay: rgb(5 245 255 / 0.14);
+  --slu-std-ui-pressed-overlay: rgb(5 245 255 / 0.26);
+  --slu-std-ui-selected-overlay: rgb(5 245 255 / 0.08);
+
+  --system-accent-color: var(--bc-faisca);
+  --radius-xs: 0;
+  --radius-s: 0;
+  --radius-m: 0;
+  --radius-l: 0;
+
+  font-family: var(--bc-f-texto);
+  color-scheme: dark;
+}
+
+// popups (calendário, rede, som, notificações...): moldura de pixel no lugar do cartão arredondado
+.slu-std-popover {
+  border-radius: 0;
+  box-shadow: none;
+  background-color: transparent;
+  border-image: var(--bc-moldura) 10 fill / 10px stretch;
+  padding: calc(var(--spacing-xs, 6px) + 4px);
+}
+
+// barra de rolagem fininha, quadrada
+* {
+  ::-webkit-scrollbar-thumb {
+    border-radius: 0;
+    background-color: var(--bc-chumbo);
+  }
+}
+
+// foco por teclado: contorno faísca
+*:focus-visible {
+  outline-color: var(--bc-faisca);
+  outline-style: dashed;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

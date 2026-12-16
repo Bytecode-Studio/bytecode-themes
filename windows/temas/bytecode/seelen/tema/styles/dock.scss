@@ -1,0 +1,415 @@
+// Dock estilo Mac, na cara da Bytecode.
+//
+// A lupa: o tamanho do Seelen (ex.: 56 px) é o do ícone ampliado. Em repouso o ícone aparece encolhido
+// (--bc-repouso) e apoiado no chão, e a célula dele encolhe junto, então os ícones ficam juntinhos. Com o
+// mouse, o ícone cresce até o tamanho cheio e os vizinhos crescem um pouco, empurrando os outros pro lado,
+// como no macOS. A moldura de pixel só cobre a parte de baixo, então o ícone ampliado "salta" pra fora dela.
+
+:root {
+  --bc-repouso: 0.58;
+  --bc-vizinho: 0.82;
+  --bc-vizinho-2: 0.68;
+  // sobra de cada célula além do ícone: parados, uma folga pequena; o ampliado ganha mais, pros vizinhos
+  --bc-folga-repouso: 12px;
+  --bc-folga-lupa: 24px;
+  --bc-folga-vizinho: 16px;
+  --bc-mola: cubic-bezier(0.34, 1.5, 0.64, 1);
+  --bc-folga: 9px; // espaço entre o ícone em repouso e o topo da moldura
+}
+
+.taskbar,
+.taskbar[data-has-margin="true"],
+.taskbar[data-size="min-content"] {
+  isolation: isolate;
+  background-color: transparent;
+  border-radius: 0;
+  overflow: visible;
+
+  > .weg-items-container {
+    border-radius: 0;
+    animation: none;
+  }
+
+  // respiro nas pontas
+  &.horizontal > .weg-items-container {
+    padding-inline: calc(var(--config-padding) + 6px) !important;
+  }
+}
+
+// o próprio contêiner fica sem fundo; quem desenha a moldura é o ::before, só na faixa dos ícones parados
+.taskbar.horizontal {
+  background: none !important;
+  border: 0 !important;
+  border-image: none !important;
+  box-shadow: none !important;
+}
+
+// a moldura de pixel (vidro escuro com borda Chumbo e cantos em degrau)
+.taskbar.horizontal::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: calc(var(--config-padding) + var(--config-item-size) * (1 - var(--bc-repouso)) - var(--bc-folga));
+  border-image: var(--bc-moldura-vidro) 10 fill / 10px stretch;
+  pointer-events: none;
+}
+
+// a faísca que passeia pela borda de cima da moldura, de pixel em pixel
+.taskbar.horizontal::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--config-padding) + var(--config-item-size) * (1 - var(--bc-repouso)) - var(--bc-folga));
+  left: 12px;
+  width: 8px;
+  height: 1px;
+  background: var(--bc-faisca);
+  box-shadow: 0 0 6px var(--bc-faisca);
+  opacity: 0.8;
+  animation: bc-ronda 16s steps(60) infinite;
+  pointer-events: none;
+}
+
+@keyframes bc-ronda {
+  0% {
+    left: 12px;
+    opacity: 0;
+  }
+  5%,
+  45% {
+    opacity: 0.8;
+  }
+  50% {
+    left: calc(100% - 20px);
+    opacity: 0;
+  }
+  100% {
+    left: calc(100% - 20px);
+    opacity: 0;
+  }
+}
+
+.taskbar.vertical {
+  background-color: transparent;
+  border-image: var(--bc-moldura-vidro) 10 fill / 10px stretch;
+}
+
+// ---------------------------------------------------------------- itens
+
+.weg-item {
+  background-color: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  padding: 0;
+  overflow: visible;
+
+  &:hover {
+    background-color: transparent;
+  }
+
+  &:active {
+    transform: none;
+  }
+
+  &:has(.weg-item-icon[data-shape="square"]) {
+    padding: 0;
+  }
+
+  // o ícone tem sempre o tamanho cheio e só encolhe pela escala: sem isso, o Seelen o espreme na largura da
+  // célula (que é menor que ele em repouso) e ele fica minúsculo
+  .weg-item-icon {
+    width: var(--config-item-size) !important;
+    height: var(--config-item-size) !important;
+    min-width: var(--config-item-size) !important;
+    max-width: none !important;
+    flex: 0 0 auto !important;
+  }
+
+  .weg-item-icon,
+  .weg-item-canvas {
+    flex-shrink: 0;
+    scale: var(--bc-escala);
+    transform-origin: 50% 100%;
+    transition: scale 220ms var(--bc-mola), filter 160ms ease;
+    // ao aparecer (abrir o dock ou um app novo), o ícone dá dois pulinhos
+    animation: bc-pulo 760ms ease-out 1;
+  }
+
+  &:hover .weg-item-icon,
+  &:hover .weg-item-canvas {
+    filter: brightness(1.08) drop-shadow(0 0 6px rgb(5 245 255 / 0.35));
+  }
+
+  &:active .weg-item-icon,
+  &:active .weg-item-canvas {
+    translate: 0 2px;
+    filter: brightness(0.85);
+  }
+
+  // ícones desenhados pelo Seelen (menu iniciar, mostrar área de trabalho): cor osso
+  .svg-icon,
+  svg.weg-item-icon {
+    color: var(--bc-osso);
+  }
+
+  .weg-item-title {
+    font-family: var(--bc-f-pixel);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 400;
+  }
+}
+
+@keyframes bc-pulo {
+  0% {
+    translate: 0 0;
+  }
+  18% {
+    translate: 0 -14px;
+  }
+  36% {
+    translate: 0 0;
+  }
+  54% {
+    translate: 0 -6px;
+  }
+  70%,
+  100% {
+    translate: 0 0;
+  }
+}
+
+// a lupa: --bc-escala diz o tamanho de cada ícone; a célula acompanha, então os vizinhos são empurrados
+.weg-item-drag-container {
+  --bc-escala: var(--bc-repouso);
+  --bc-sobra: var(--bc-folga-repouso);
+
+  &:hover {
+    --bc-escala: 1;
+    --bc-sobra: var(--bc-folga-lupa);
+  }
+}
+
+.weg-item-drag-container:hover + .weg-item-drag-container,
+.weg-item-drag-container:has(+ .weg-item-drag-container:hover) {
+  --bc-escala: var(--bc-vizinho);
+  --bc-sobra: var(--bc-folga-vizinho);
+}
+
+.weg-item-drag-container:hover + .weg-item-drag-container + .weg-item-drag-container,
+.weg-item-drag-container:has(+ .weg-item-drag-container + .weg-item-drag-container:hover) {
+  --bc-escala: var(--bc-vizinho-2);
+  --bc-sobra: var(--bc-folga-repouso);
+}
+
+// a célula dos ícones comuns tem a largura do ícone no tamanho atual (o player e itens largos ficam de fora)
+.horizontal .weg-item:not(.weg-item-large):not(.weg-item-medium):not(:has(.weg-item-title)) {
+  width: calc(var(--config-item-size) * var(--bc-escala) + var(--bc-sobra));
+  transition: width 220ms var(--bc-mola);
+}
+
+// app pedindo atenção: pisca em âmbar, aos saltos
+:root {
+  --weg-item-attention-color: rgb(255 178 46 / 0.3);
+}
+
+.weg-item .weg-item-attention-indicator {
+  inset: auto 15% 0 15%;
+  height: 3px;
+  background-color: var(--bc-ambar);
+
+  &.weg-item-attention-indicator-flashing {
+    animation: bc-atencao 0.6s steps(1) infinite;
+  }
+}
+
+@keyframes bc-atencao {
+  0% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.15;
+  }
+}
+
+// ---------------------------------------------------------------- sinais de app aberto
+
+.weg-item-overlay {
+  .weg-item-open-sign {
+    width: 3px;
+    height: 3px;
+    border-radius: 0;
+    background-color: var(--bc-nevoa);
+
+    // logo abaixo do ícone, por dentro da moldura: acompanha o padding da dock pra não vazar pela borda
+    .bottom & {
+      bottom: calc(4px - var(--config-padding));
+      transform: translate(-50%, 0);
+    }
+
+    &.weg-item-open-sign-focused {
+      background-color: var(--bc-faisca);
+      box-shadow: 0 0 6px var(--bc-faisca);
+
+      .horizontal & {
+        width: 12px;
+      }
+
+      .vertical & {
+        height: 12px;
+      }
+    }
+
+    &.weg-item-open-sign-attention {
+      background-color: var(--bc-ambar);
+      box-shadow: 0 0 6px var(--bc-ambar);
+    }
+  }
+
+  // contadores (notificações do app, quantas janelas abertas): presos no canto do ícone; a célula já tem a
+  // largura do ícone, então só a altura precisa acompanhar a lupa
+  --bc-recuo: calc(var(--config-item-size) * (1 - var(--bc-repouso)));
+
+  .weg-item-badge,
+  .weg-item-instance-counter-badge {
+    border-radius: 0;
+    clip-path: var(--bc-cantos);
+    font-family: var(--bc-f-pixel);
+    font-weight: 400;
+    height: 14px;
+    min-width: 14px;
+    padding: 0 3px;
+    transition: top 220ms var(--bc-mola), right 220ms var(--bc-mola);
+  }
+
+  .weg-item-badge {
+    top: var(--bc-recuo);
+    right: calc(var(--bc-sobra) / 2);
+    translate: 40% -40%;
+    background-color: var(--bc-faisca);
+    color: var(--bc-void);
+  }
+
+  .weg-item-instance-counter-badge {
+    bottom: 0;
+    right: calc(var(--bc-sobra) / 2);
+    translate: 40% 0;
+    background-color: var(--bc-grafite);
+    color: var(--bc-osso);
+  }
+}
+
+.weg-item-drag-container:hover .weg-item-overlay .weg-item-badge {
+  top: 0;
+}
+
+// divisória pontilhada de pixel
+.weg-separator {
+  .horizontal & {
+    border-left: 2px dotted var(--bc-chumbo);
+    align-self: flex-end;
+    height: calc(var(--config-item-size) * var(--bc-repouso));
+  }
+
+  .vertical & {
+    border-top: 2px dotted var(--bc-chumbo);
+  }
+}
+
+.weg-empty-state-label {
+  font-family: var(--bc-f-pixel);
+  font-style: normal;
+  text-transform: uppercase;
+}
+
+// player de música no dock: cartucho escuro na altura dos ícones em repouso, sem a capa borrada.
+// O Seelen põe o tema numa @layer e o CSS do componente fica fora dela, e CSS fora de camada sempre vence;
+// por isso o que o componente já define (tamanho da capa, espaçamento, fonte do título) vai com !important.
+// Encaixe: o player vira um visor embutido na própria dock, sem moldura própria. Ocupa exatamente a faixa dos
+// ícones em repouso (mesma altura, mesmo chão), então a borda de cima da dock passa limpa por cima dele.
+.weg-item.media-session-container {
+  // a dock centraliza os itens na altura da célula; a margem de cima completa a célula e apoia o player no chão
+  height: calc(var(--config-item-size) * var(--bc-repouso));
+  margin: calc(var(--config-item-size) * (1 - var(--bc-repouso))) 4px 0;
+  background-color: rgb(22 22 31 / 0.92) !important;
+  border: 0;
+  border-image: none;
+  box-shadow:
+    inset 0 1px 0 rgb(244 241 234 / 0.05),
+    inset 0 -1px 0 rgb(0 0 0 / 0.5);
+  clip-path: var(--bc-cantos);
+  overflow: hidden;
+  width: auto !important; // sem o título, o player tem só a largura da capa + controles
+
+  .media-session {
+    width: auto !important;
+    background: transparent;
+    color: var(--bc-osso);
+    align-items: center;
+    gap: 4px;
+    padding: 0 5px 0 4px;
+  }
+
+  .media-session-blurred-thumbnail-container,
+  .media-session-blurred-thumbnail {
+    display: none;
+  }
+
+  // a capa vem com o tamanho cheio do ícone; aqui ela cabe no cartucho, com folga pra borda de pixel
+  .media-session-thumbnail-container {
+    --bc-capa: calc(var(--config-item-size) * var(--bc-repouso) - 6px);
+    width: var(--bc-capa) !important;
+    height: var(--bc-capa) !important;
+  }
+
+  .media-session-thumbnail {
+    object-fit: cover !important;
+    background: var(--bc-grafite) !important;
+    border-radius: 0;
+    clip-path: var(--bc-cantos);
+  }
+
+  .media-session-app-icon {
+    width: 45% !important;
+    right: -3px !important;
+    bottom: -3px !important;
+  }
+
+  .media-session-info {
+    padding: 0 !important;
+    min-width: 0;
+  }
+
+  // só capa e controles: o título fica no balãozinho ao passar o mouse
+  .media-session-title {
+    display: none !important;
+  }
+
+  .media-session-actions {
+    color: var(--bc-faisca) !important;
+    gap: 2px !important;
+
+    // botões compactos, pra título + controles caberem na altura de um ícone em repouso
+    button {
+      height: 16px !important;
+      min-height: 0 !important;
+      min-width: 0 !important;
+      padding: 0 3px !important;
+      border: 0 !important;
+      background: transparent !important;
+      color: inherit !important;
+      line-height: 1 !important;
+
+      &:hover {
+        color: var(--bc-osso) !important;
+      }
+    }
+
+    .svg-icon {
+      height: 13px !important;
+    }
+  }
+}

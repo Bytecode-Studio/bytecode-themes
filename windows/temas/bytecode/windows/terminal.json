@@ -1,0 +1,65 @@
+{
+  "scheme": {
+    "name": "Bytecode",
+    "background": "#07070B",
+    "foreground": "#F4F1EA",
+    "cursorColor": "#05F5FF",
+    "selectionBackground": "#262633",
+    "black": "#16161F",
+    "red": "#FF4D5E",
+    "green": "#4DFF88",
+    "yellow": "#FFB22E",
+    "blue": "#4DC3FF",
+    "purple": "#8B5CFF",
+    "cyan": "#05F5FF",
+    "white": "#CDCAD6",
+    "brightBlack": "#5C5A6A",
+    "brightRed": "#FF2E7E",
+    "brightGreen": "#B6FF3B",
+    "brightYellow": "#FFE14D",
+    "brightBlue": "#8FD8FF",
+    "brightPurple": "#A98BFF",
+    "brightCyan": "#7AFBFF",
+    "brightWhite": "#F4F1EA"
+  },
+  "theme": {
+    "name": "Bytecode",
+    "window": {
+      "applicationTheme": "dark",
+      "useMica": false
+    },
+    "tab": {
+      "background": "#16161FFF",
+      "unfocusedBackground": "#0E0E15FF",
+      "showCloseButton": "hover"
+    },
+    "tabRow": {
+      "background": "#07070BFF",
+      "unfocusedBackground": "#07070BFF"
+    }
+  },
+  "defaults": {
+    "colorScheme": "Bytecode",
+    "font": {
+      "face": "JetBrains Mono, Cascadia Mono",
+      "size": 11
+    },
+    "cursorShape": "filledBox",
+    "opacity": 100,
+    "useAcrylic": false,
+    "padding": "12",
+    "backgroundImage": "{{PASTA}}\\terminal-anoitecer.png",
+    "backgroundImageAlignment": "bottom",
+    "backgroundImageStretchMode": "uniformToFill",
+    "backgroundImageOpacity": 0.55,
+    "intenseTextStyle": "bright"
+  },
+  "gitBash": {
+    "guid": "{2ece5bfe-50ed-5f3a-ab87-5cd4baafed2b}",
+    "name": "Git Bash",
+    "commandline": "%PROGRAMFILES%\\Git\\bin\\bash.exe -i -l",
+    "icon": "%PROGRAMFILES%\\Git\\mingw64\\share\\git\\git-for-windows.ico",
+    "startingDirectory": "%USERPROFILE%",
+    "hidden": false
+  }
+}

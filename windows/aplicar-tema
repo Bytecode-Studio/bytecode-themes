@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# Aplica um tema do bytecode-themes no Windows inteiro (dock, barra, papel de parede, cursores, terminal, fontes).
+# Roda no WSL; no Windows, use o aplicar-tema.ps1 desta pasta.
+#   aplicar-tema [nome]            aplica o tema (padrão: bytecode)
+#   aplicar-tema --reverter        volta tudo ao visual de antes do primeiro tema
+#   aplicar-tema --pular terminal  aplica sem mexer numa parte (fontes, seelen, terminal, shell, windows; repita ou use vírgula)
+#   aplicar-tema --lista           mostra os temas disponíveis
+set -euo pipefail
+
+REPO="$(cd "$(dirname "$(readlink -f "$0")")" && pwd)"
+winenv() { (cd /mnt/c && cmd.exe /c "echo %$1%" 2>/dev/null | tr -d '\r'); }
+RAIZ="$(wslpath "$(winenv LOCALAPPDATA)")/bytecode-themes"
+DEST="$RAIZ/temas"
+
+tema="bytecode"
+args=()
+pular=""
+reverter=0
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    -r|--reverter) args+=(-Reverter); reverter=1 ;;
+    -p|--pular) shift; pular="${pular:+$pular,}$1" ;;
+    -l|--lista) find "$REPO/temas" -mindepth 1 -maxdepth 1 -type d -printf '%f\n'; exit 0 ;;
+    -h|--help) sed -n '2,6p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -*) echo "Opção desconhecida: $1 (use --help)" >&2; exit 2 ;;
+    *) tema="$1" ;;
+  esac
+  shift
+done
+
+[[ -n "$pular" ]] && args+=(-Pular "$pular")
+[[ -d "$REPO/temas/$tema" ]] || { echo "Tema não existe: $tema (veja --lista)" >&2; exit 2; }
+
+# os arquivos precisam morar no disco do Windows (cursores, fontes e Seelen leem de lá)
+mkdir -p "$DEST"
+cp "$REPO/aplicar-tema.ps1" "$RAIZ/"
+rm -rf "${DEST:?}/$tema"
+cp -r "$REPO/temas/$tema" "$DEST/$tema"
+rm -rf "$DEST/$tema/ferramentas"
+
+(cd /mnt/c && powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(wslpath -w "$RAIZ/aplicar-tema.ps1")" -Tema "$tema" "${args[@]}" | tr -d '\r')
+
+# prompt do bash do WSL: um bloco marcado no fim do ~/.bashrc que carrega ~/.config/bytecode-themes/prompt.bash
+if [[ ",$pular," != *",shell,"* ]]; then
+  ini='# >>> bytecode-themes >>>'
+  fim='# <<< bytecode-themes <<<'
+  rc="$HOME/.bashrc"
+  [[ -f "$rc" ]] && sed -i "/^$ini\$/,/^$fim\$/d" "$rc"
+  if [[ $reverter -eq 0 && -f "$REPO/temas/$tema/shell/prompt.bash" ]]; then
+    mkdir -p "$HOME/.config/bytecode-themes"
+    cp "$REPO/temas/$tema/shell/prompt.bash" "$HOME/.config/bytecode-themes/prompt.bash"
+    printf '%s\n%s\n%s\n' "$ini" '[ -f ~/.config/bytecode-themes/prompt.bash ] && . ~/.config/bytecode-themes/prompt.bash' "$fim" >> "$rc"
+    echo "-> Bash do WSL: prompt em ~/.bashrc (abra um terminal novo)"
+  else
+    rm -f "$HOME/.config/bytecode-themes/prompt.bash"
+    echo "-> Bash do WSL: prompt original de volta"
+  fi
+fi
