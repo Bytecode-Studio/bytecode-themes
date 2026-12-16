@@ -606,6 +606,11 @@ ${estilo}
 `
 writeFileSync(join(TEMA, 'windows', 'papel-de-parede.html'), pagina(html,
   `${css}\n.bt-l0{opacity:1!important}.bt-t0{width:auto!important}`))
+// tela de bloqueio: a mesma cena, com um comando que tira o acesso no lugar da cheat sheet
+const [trancar, motivo] = ['chmod 000 ./this-pc', 'no read, no write, no entry. for anyone']
+const fixa = `<div class="bt"><div class="bt-l" style="width:${trancar.length + motivo.length + 7}ch;opacity:1">` +
+  `<span class="bt-p">$</span><span class="bt-t" style="width:auto">${escapar(trancar)}<span class="bt-cm">  # ${escapar(motivo)}</span></span><span class="bt-c"></span></div></div>`
+writeFileSync(join(TEMA, 'windows', 'tela-de-bloqueio.html'), pagina(html.replace(/<div class="bt">.*<\/div>/s, () => fixa), css))
 const noite = anoitecer()
 writeFileSync(join(TEMA, 'windows', 'terminal-anoitecer.html'), pagina(noite.svg,
   `body{background:${VOID}}.bc-cena{position:absolute;inset:0;width:100%;height:100%;display:block}\n${noite.css}`))

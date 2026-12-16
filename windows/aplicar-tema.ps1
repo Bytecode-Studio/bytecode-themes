@@ -12,7 +12,7 @@
     terminal  esquema de cores, fonte, fundo, abas e perfil do Git Bash no Windows Terminal
     shell     prompt e cores no PowerShell e no Git Bash (o do bash do WSL fica com o aplicar-tema do WSL)
     windows   modo escuro, cor de destaque, papel de parede de reserva e cursores (arquivo .theme)
-    bloqueio  imagem da tela de bloqueio (o mesmo papel de parede, parado)
+    bloqueio  imagem da tela de bloqueio (a cena do papel de parede, parada, com um comando fixo)
   Antes de mexer em cada parte, guarda o estado original em %LOCALAPPDATA%\bytecode-themes\temas\_original.
   -Reverter devolve tudo a esse estado. Não precisa de administrador.
 #>
@@ -403,15 +403,25 @@ function Guardar-Bloqueio {
     }
 }
 
+# Com o Destaque do Windows ligado, a imagem definida pela API não aparece, e mudar o registro não o desliga.
+function Destaque-Ligado {
+    $chave = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager\Subscriptions\338387'
+    (Get-ItemProperty $chave -ErrorAction SilentlyContinue).SubscriptionContext -eq 'sc-mode=0'
+}
+
 function Aplicar-Bloqueio {
-    $imagem = Join-Path $Pasta 'windows\papel-de-parede.png'
+    $imagem = Join-Path $Pasta 'windows\tela-de-bloqueio.png'
     if (-not (Test-Path $imagem)) { return }
     Passo 'Tela de bloqueio'
     try {
         Carregar-Bloqueio
         Guardar-Bloqueio
         Definir-Bloqueio $imagem
-        Ok 'papel de parede do tema (parado)'
+        Ok 'imagem de bloqueio do tema'
+        if (Destaque-Ligado) {
+            Write-Warning 'O Destaque do Windows está ligado: em "Personalizar sua tela de bloqueio", escolha Imagem.'
+            Start-Process 'ms-settings:lockscreen'
+        }
     } catch {
         Write-Warning "Não foi possível trocar a tela de bloqueio: $($_.Exception.Message)"
     }

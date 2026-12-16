@@ -38,7 +38,7 @@
 | Dock + barra superior | Um tema CSS para o [Seelen UI](https://github.com/eythaann/Seelen-UI), que substitui a barra de tarefas. |
 | Papel de parede animado | HTML + CSS desenhado pelo Seelen UI. Pausa quando janelas cobrem a tela. |
 | Modo escuro, cor de destaque, papel de parede de reserva, cursores | Um arquivo `.theme` nativo do Windows. |
-| Tela de bloqueio | O mesmo papel de parede, parado, aplicado pela API do Windows. O `-Reverter` devolve a imagem anterior; Destaque do Windows ou apresentação de slides precisam ser escolhidos de novo nas Configurações. |
+| Tela de bloqueio | A cena do papel de parede, parada, com um comando a caráter (`chmod 000 ./this-pc`), aplicada pela API do Windows. Com o Destaque do Windows ligado, o script abre as Configurações para você escolher Imagem. O `-Reverter` devolve a imagem anterior; Destaque do Windows ou apresentação de slides precisam ser escolhidos de novo nas Configurações. |
 | Windows Terminal | Esquema de cores, tema das abas, JetBrains Mono, a cidade de pixel no fundo e um perfil de Git Bash. |
 | Shells | Prompt de duas linhas no PowerShell, no Git Bash e no bash do WSL, e cores de sintaxe da marca no PowerShell. |
 | Fontes | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk e JetBrains Mono, instaladas só para o seu usuário. |
