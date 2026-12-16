@@ -38,6 +38,7 @@
 | Dock + barra superior | Um tema CSS para o [Seelen UI](https://github.com/eythaann/Seelen-UI), que substitui a barra de tarefas. |
 | Papel de parede animado | HTML + CSS desenhado pelo Seelen UI. Pausa quando janelas cobrem a tela. |
 | Modo escuro, cor de destaque, papel de parede de reserva, cursores | Um arquivo `.theme` nativo do Windows. |
+| Tela de bloqueio | O mesmo papel de parede, parado, aplicado pela API do Windows. O `-Reverter` devolve a imagem anterior; Destaque do Windows ou apresentação de slides precisam ser escolhidos de novo nas Configurações. |
 | Windows Terminal | Esquema de cores, tema das abas, JetBrains Mono, a cidade de pixel no fundo e um perfil de Git Bash. |
 | Shells | Prompt de duas linhas no PowerShell, no Git Bash e no bash do WSL, e cores de sintaxe da marca no PowerShell. |
 | Fontes | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk e JetBrains Mono, instaladas só para o seu usuário. |
@@ -91,7 +92,7 @@ No **WSL**, o script `aplicar-tema` faz o mesmo e ainda configura o prompt do ba
 | --- | --- | --- |
 | (nada) | `./aplicar-tema` | Aplica o tema `bytecode`. |
 | `-Reverter` | `./aplicar-tema --reverter` | Volta tudo ao que era antes da primeira aplicação. |
-| `-Pular terminal,shell` | `./aplicar-tema --pular terminal,shell` | Aplica sem mexer em algumas partes: `fontes`, `seelen`, `terminal`, `shell`, `windows`. |
+| `-Pular terminal,shell` | `./aplicar-tema --pular terminal,shell` | Aplica sem mexer em algumas partes: `fontes`, `seelen`, `terminal`, `shell`, `windows`, `bloqueio` (tela de bloqueio). |
 | `-Tema <nome>` | `./aplicar-tema <nome>` | Aplica outro tema de `windows/temas`. |
 | | `./aplicar-tema --lista` | Lista os temas. |
 

@@ -3,7 +3,7 @@
 # Roda no WSL; no Windows, use o aplicar-tema.ps1 desta pasta.
 #   aplicar-tema [nome]            aplica o tema (padrão: bytecode)
 #   aplicar-tema --reverter        volta tudo ao visual de antes do primeiro tema
-#   aplicar-tema --pular terminal  aplica sem mexer numa parte (fontes, seelen, terminal, shell, windows; repita ou use vírgula)
+#   aplicar-tema --pular terminal  aplica sem mexer numa parte (fontes, seelen, terminal, shell, windows, bloqueio; repita ou use vírgula)
 #   aplicar-tema --lista           mostra os temas disponíveis
 set -euo pipefail
 

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Lock screen** (`windows/`): the theme wallpaper is also set as the lock screen image. Skip it with
+  `-Pular bloqueio`; `-Reverter` restores the previous image.
+
 ## 1.0.0 (2026-12-16)
 
 First public release.

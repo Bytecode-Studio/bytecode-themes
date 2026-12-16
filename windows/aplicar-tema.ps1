@@ -12,6 +12,7 @@
     terminal  esquema de cores, fonte, fundo, abas e perfil do Git Bash no Windows Terminal
     shell     prompt e cores no PowerShell e no Git Bash (o do bash do WSL fica com o aplicar-tema do WSL)
     windows   modo escuro, cor de destaque, papel de parede de reserva e cursores (arquivo .theme)
+    bloqueio  imagem da tela de bloqueio (o mesmo papel de parede, parado)
   Antes de mexer em cada parte, guarda o estado original em %LOCALAPPDATA%\bytecode-themes\temas\_original.
   -Reverter devolve tudo a esse estado. Não precisa de administrador.
 #>
@@ -19,7 +20,7 @@
 param(
     [string]$Tema = 'bytecode',
     [switch]$Reverter,
-    # partes a pular, separadas por vírgula: fontes, seelen, terminal, shell, windows
+    # partes a pular, separadas por vírgula: fontes, seelen, terminal, shell, windows, bloqueio
     [string]$Pular = ''
 )
 
@@ -27,7 +28,7 @@ $ErrorActionPreference = 'Stop'
 try { [Console]::OutputEncoding = [Text.Encoding]::UTF8 } catch { }
 $Partes = @($Pular -split '[,\s]+' | ForEach-Object { $_.Trim() } | Where-Object { $_ })
 foreach ($p in $Partes) {
-    if ($p -notin 'fontes', 'seelen', 'terminal', 'shell', 'windows') { throw "Parte desconhecida em -Pular: $p (use fontes, seelen, terminal, shell, windows)" }
+    if ($p -notin 'fontes', 'seelen', 'terminal', 'shell', 'windows', 'bloqueio') { throw "Parte desconhecida em -Pular: $p (use fontes, seelen, terminal, shell, windows, bloqueio)" }
 }
 $Base      = Join-Path $env:LOCALAPPDATA 'bytecode-themes\temas'
 $Pasta     = Join-Path $Base $Tema
@@ -365,6 +366,76 @@ function Reverter-Windows {
     Ok "tema de volta: $(Split-Path $tema -Leaf)"
 }
 
+# ---------------------------------------------------------------- tela de bloqueio
+
+# A API do Windows pra tela de bloqueio é WinRT: funciona no Windows PowerShell 5.1, não no pwsh.
+function Carregar-Bloqueio {
+    Add-Type -AssemblyName System.Runtime.WindowsRuntime
+    [Windows.System.UserProfile.LockScreen, Windows.System.UserProfile, ContentType = WindowsRuntime] | Out-Null
+    [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime] | Out-Null
+    [Windows.Storage.Streams.IInputStream, Windows.Storage.Streams, ContentType = WindowsRuntime] | Out-Null
+}
+
+function Definir-Bloqueio([string]$Imagem) {
+    $tarefas = [System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 }
+    $comResultado = $tarefas | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' } | Select-Object -First 1
+    $semResultado = $tarefas | Where-Object { $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncAction' } | Select-Object -First 1
+    $abrir = $comResultado.MakeGenericMethod([Windows.Storage.StorageFile]).Invoke($null, @([Windows.Storage.StorageFile]::GetFileFromPathAsync($Imagem)))
+    $abrir.Wait()
+    $semResultado.Invoke($null, @([Windows.System.UserProfile.LockScreen]::SetImageFileAsync($abrir.Result))).Wait()
+}
+
+# Copia a imagem atual da tela de bloqueio pra _original, uma única vez.
+function Guardar-Bloqueio {
+    $base = Join-Path $Original 'bloqueio'
+    if (Test-Path "$base.*") { return }
+    try {
+        $como = [System.IO.WindowsRuntimeStreamExtensions].GetMethod('AsStreamForRead', [type[]]@([Windows.Storage.Streams.IInputStream]))
+        $entrada = $como.Invoke($null, @([Windows.System.UserProfile.LockScreen]::GetImageStream()))
+        $memoria = New-Object IO.MemoryStream
+        $entrada.CopyTo($memoria)
+        $entrada.Dispose()
+        $bytes = $memoria.ToArray()
+        $ext = if ($bytes[0] -eq 0x89) { 'png' } else { 'jpg' }
+        [IO.File]::WriteAllBytes("$base.$ext", $bytes)
+    } catch {
+        New-Item -ItemType File -Path "$base.sem-copia" | Out-Null
+    }
+}
+
+function Aplicar-Bloqueio {
+    $imagem = Join-Path $Pasta 'windows\papel-de-parede.png'
+    if (-not (Test-Path $imagem)) { return }
+    Passo 'Tela de bloqueio'
+    try {
+        Carregar-Bloqueio
+        Guardar-Bloqueio
+        Definir-Bloqueio $imagem
+        Ok 'papel de parede do tema (parado)'
+    } catch {
+        Write-Warning "Não foi possível trocar a tela de bloqueio: $($_.Exception.Message)"
+    }
+}
+
+function Reverter-Bloqueio {
+    $guardados = @(Get-ChildItem (Join-Path $Original 'bloqueio.*') -ErrorAction SilentlyContinue)
+    if (-not $guardados) { return }
+    Passo 'Tela de bloqueio'
+    if ($guardados[0].Extension -eq '.sem-copia') {
+        Write-Warning 'Não havia cópia da imagem anterior; escolha outra em Configurações > Personalização > Tela de bloqueio.'
+    } else {
+        try {
+            Carregar-Bloqueio
+            Definir-Bloqueio $guardados[0].FullName
+            Ok 'imagem anterior de volta (se você usava Destaque do Windows ou apresentação de slides, escolha de novo nas Configurações)'
+        } catch {
+            Write-Warning "Não foi possível voltar a tela de bloqueio: $($_.Exception.Message)"
+            return
+        }
+    }
+    Remove-Item $guardados[0].FullName
+}
+
 # ---------------------------------------------------------------- principal
 
 if ($Reverter) {
@@ -372,6 +443,7 @@ if ($Reverter) {
     if ('terminal' -notin $Partes) { Reverter-Terminal }
     if ('shell' -notin $Partes) { Reverter-Shell }
     if ('windows' -notin $Partes) { Reverter-Windows }
+    if ('bloqueio' -notin $Partes) { Reverter-Bloqueio }
     if ('fontes' -notin $Partes) { Reverter-Fontes }
     Write-Host 'Pronto: visual original de volta.' -ForegroundColor Green
     return
@@ -392,4 +464,5 @@ if ('seelen' -notin $Partes) { Aplicar-Seelen }
 if ('terminal' -notin $Partes) { Aplicar-Terminal }
 if ('shell' -notin $Partes) { Aplicar-Shell }
 if ('windows' -notin $Partes) { Aplicar-Windows }
+if ('bloqueio' -notin $Partes) { Aplicar-Bloqueio }
 Write-Host "Pronto: tema $Tema aplicado." -ForegroundColor Green

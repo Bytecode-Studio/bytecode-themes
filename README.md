@@ -38,6 +38,7 @@
 | Dock + top bar | A CSS theme for [Seelen UI](https://github.com/eythaann/Seelen-UI), which replaces the taskbar. |
 | Animated wallpaper | An HTML + CSS wallpaper, rendered by Seelen UI. It pauses when windows cover the screen. |
 | Dark mode, accent color, fallback wallpaper, cursors | A native Windows `.theme` file. |
+| Lock screen | The same wallpaper as a still image, set through the Windows API. `-Reverter` restores the previous image; Windows Spotlight or a slideshow has to be picked again in Settings. |
 | Windows Terminal | Color scheme, tab theme, JetBrains Mono, the pixel-art city in the background, and a Git Bash profile. |
 | Shells | A two-line prompt for PowerShell, Git Bash and WSL bash, plus brand syntax colors in PowerShell. |
 | Fonts | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk and JetBrains Mono, installed for your user only. |
@@ -91,7 +92,7 @@ From **WSL**, the `aplicar-tema` script does the same and also sets up the promp
 | --- | --- | --- |
 | (nothing) | `./aplicar-tema` | Apply the `bytecode` theme. |
 | `-Reverter` | `./aplicar-tema --reverter` | Put everything back the way it was before the first apply. |
-| `-Pular terminal,shell` | `./aplicar-tema --pular terminal,shell` | Apply without touching some parts: `fontes` (fonts), `seelen`, `terminal`, `shell`, `windows`. |
+| `-Pular terminal,shell` | `./aplicar-tema --pular terminal,shell` | Apply without touching some parts: `fontes` (fonts), `seelen`, `terminal`, `shell`, `windows`, `bloqueio` (lock screen). |
 | `-Tema <name>` | `./aplicar-tema <name>` | Apply another theme from `windows/temas`. |
 | | `./aplicar-tema --lista` | List the themes. |
 
