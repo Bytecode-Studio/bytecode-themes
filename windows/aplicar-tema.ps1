@@ -90,15 +90,53 @@ function Avisar-Fontes {
 
 # ---------------------------------------------------------------- fontes
 
+# Nome do registro no padrão do Windows (ex.: "JetBrains Mono Regular (TrueType)"). Com um nome inventado, a fonte
+# pode sumir depois de reiniciar.
+function Nome-Da-Fonte([string]$Arquivo) {
+    # lê a tabela "name" do TTF (1 = família, 2 = estilo); o GlyphTypeface do WPF falha em algumas fontes
+    $b = [IO.File]::ReadAllBytes($Arquivo)
+    function U16($i) { $b[$i] * 256 + $b[$i + 1] }
+    function U32($i) { (U16 $i) * 65536 + (U16 ($i + 2)) }
+    $nomes = @{}
+    foreach ($t in 0..((U16 4) - 1)) {
+        $entrada = 12 + 16 * $t
+        if ([Text.Encoding]::ASCII.GetString($b, $entrada, 4) -ne 'name') { continue }
+        $tabela = U32 ($entrada + 8)
+        $textos = $tabela + (U16 ($tabela + 4))
+        foreach ($n in 0..((U16 ($tabela + 2)) - 1)) {
+            $r = $tabela + 6 + 12 * $n
+            $id = U16 ($r + 6)
+            # plataforma 3 = Windows, texto em UTF-16 big-endian; 0x409 = inglês
+            if ((U16 $r) -eq 3 -and (U16 ($r + 4)) -eq 0x409 -and ($id -eq 1 -or $id -eq 2)) {
+                $nomes[$id] = [Text.Encoding]::BigEndianUnicode.GetString($b, $textos + (U16 ($r + 10)), (U16 ($r + 8)))
+            }
+        }
+    }
+    if (-not $nomes[1]) { return "$([IO.Path]::GetFileNameWithoutExtension($Arquivo)) (TrueType)" }
+    "$($nomes[1]) $($nomes[2]) (TrueType)"
+}
+
+# Registros de fonte que o tema criou: os que apontam pros arquivos dele (e os "bytecode-themes *" antigos).
+function Registros-Das-Fontes {
+    $arquivos = @(Get-ChildItem (Join-Path $Pasta 'fontes') -Filter *.ttf -ErrorAction SilentlyContinue | ForEach-Object { Join-Path $FontesDir $_.Name })
+    (Get-ItemProperty $FontesReg).PSObject.Properties | Where-Object { $_.Name -like "$Prefixo *" -or $arquivos -contains $_.Value }
+}
+
 function Aplicar-Fontes {
     $origem = Join-Path $Pasta 'fontes'
     if (-not (Test-Path $origem)) { return }
     Passo 'Fontes'
     New-Item -ItemType Directory -Force -Path $FontesDir | Out-Null
+    # versões antigas do script registravam com o prefixo do tema
+    foreach ($p in @(Registros-Das-Fontes | Where-Object { $_.Name -like "$Prefixo *" })) { Remove-ItemProperty -Path $FontesReg -Name $p.Name }
     foreach ($ttf in Get-ChildItem $origem -Filter *.ttf) {
         $destino = Join-Path $FontesDir $ttf.Name
         if (-not (Test-Path $destino)) { Copy-Item $ttf.FullName $destino }
-        Set-ItemProperty -Path $FontesReg -Name "$Prefixo $($ttf.BaseName) (TrueType)" -Value $destino
+        $nome = Nome-Da-Fonte $destino
+        # a mesma fonte já instalada por você, de outro arquivo, fica como está
+        $atual = (Get-ItemProperty $FontesReg).$nome
+        if ($atual -and $atual -ne $destino) { Ok "$($ttf.BaseName): já instalada"; continue }
+        Set-ItemProperty -Path $FontesReg -Name $nome -Value $destino
         [PcUtils.Win]::AddFontResource($destino) | Out-Null
         Ok $ttf.BaseName
     }
@@ -107,8 +145,7 @@ function Aplicar-Fontes {
 
 function Reverter-Fontes {
     Passo 'Fontes'
-    $chave = Get-ItemProperty $FontesReg
-    foreach ($p in $chave.PSObject.Properties | Where-Object { $_.Name -like "$Prefixo *" }) {
+    foreach ($p in @(Registros-Das-Fontes)) {
         [PcUtils.Win]::RemoveFontResource($p.Value) | Out-Null
         Remove-ItemProperty -Path $FontesReg -Name $p.Name
         Remove-Item $p.Value -ErrorAction SilentlyContinue   # em uso por algum app? fica até reiniciar

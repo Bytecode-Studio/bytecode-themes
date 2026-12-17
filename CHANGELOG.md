@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **Fonts** (`windows/`): registered under their real names, fixing Windows Terminal not finding JetBrains Mono
+  after a restart.
 - **Lock screen** (`windows/`): a still of the wallpaper scene, with `chmod 000 ./this-pc` on it,
   is set as the lock screen image. Skip it with
   `-Pular bloqueio`; `-Reverter` restores the previous image.
