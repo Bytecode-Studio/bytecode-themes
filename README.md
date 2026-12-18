@@ -41,7 +41,7 @@
 | Lock screen | The wallpaper scene as a still image with a fitting command (`chmod 000 ./this-pc`), set through the Windows API. If Windows Spotlight is on, the script opens Settings so you can switch to Picture. `-Reverter` restores the previous image; Windows Spotlight or a slideshow has to be picked again in Settings. |
 | Windows Terminal | Color scheme, tab theme, JetBrains Mono, the pixel-art city in the background, and a Git Bash profile. |
 | Shells | A two-line prompt for PowerShell, Git Bash and WSL bash, plus brand syntax colors in PowerShell. |
-| Fonts | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk and JetBrains Mono, installed for your user only. |
+| Fonts | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk and JetBrains Mono, installed for your user only. A login task (`HKCU\...\Run`, no admin) loads them each time you sign in; `-Reverter` removes it. |
 
 The details:
 

@@ -39,6 +39,8 @@ $Terminal  = Join-Path $env:LOCALAPPDATA 'Packages\Microsoft.WindowsTerminal_8we
 $FontesDir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
 $FontesReg = 'HKCU:\Software\Microsoft\Windows NT\CurrentVersion\Fonts'
 $Prefixo   = 'bytecode-themes'
+$LoginReg  = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+$LoginScript = Join-Path (Split-Path $Base) 'fontes-no-login.ps1'
 $Utf8      = New-Object Text.UTF8Encoding $false
 
 New-Item -ItemType Directory -Force -Path $Original | Out-Null
@@ -112,8 +114,31 @@ function Nome-Da-Fonte([string]$Arquivo) {
             }
         }
     }
-    if (-not $nomes[1]) { return "$([IO.Path]::GetFileNameWithoutExtension($Arquivo)) (TrueType)" }
-    "$($nomes[1]) $($nomes[2]) (TrueType)"
+    $tipo = if ([Text.Encoding]::ASCII.GetString($b, 0, 4) -eq 'OTTO') { 'OpenType' } else { 'TrueType' }
+    if (-not $nomes[1]) { return "$([IO.Path]::GetFileNameWithoutExtension($Arquivo)) ($tipo)" }
+    "$($nomes[1]) $($nomes[2]) ($tipo)"
+}
+
+# Em alguns PCs o Windows ignora o registro das fontes ao entrar (o Windows Terminal reclama da JetBrains Mono).
+# Uma tarefa de login, só do seu usuário, carrega os arquivos de novo e avisa os programas.
+function Instalar-No-Login([string[]]$Arquivos) {
+    $lista = ($Arquivos | ForEach-Object { "'" + $_.Replace("'", "''") + "'" }) -join ', '
+    $texto = @"
+# Gerado pelo aplicar-tema.ps1 (bytecode-themes): carrega as fontes do tema ao entrar no Windows.
+Add-Type -Namespace PcUtils -Name Win -MemberDefinition '[DllImport("gdi32.dll", CharSet = CharSet.Unicode)] public static extern int AddFontResource(string f); [DllImport("user32.dll", CharSet = CharSet.Unicode)] public static extern IntPtr SendMessageTimeout(IntPtr h, uint m, UIntPtr w, IntPtr l, uint f, uint t, out UIntPtr r);'
+foreach (`$f in $lista) { if (Test-Path -LiteralPath `$f) { [PcUtils.Win]::AddFontResource(`$f) | Out-Null } }
+`$r = [UIntPtr]::Zero
+[PcUtils.Win]::SendMessageTimeout([IntPtr]0xffff, 0x001D, [UIntPtr]::Zero, [IntPtr]::Zero, 2, 1000, [ref]`$r) | Out-Null
+"@
+    New-Item -ItemType Directory -Force -Path (Split-Path $LoginScript) | Out-Null
+    [IO.File]::WriteAllText($LoginScript, $texto, (New-Object Text.UTF8Encoding $true))
+    $comando = "powershell.exe -WindowStyle Hidden -NoProfile -ExecutionPolicy Bypass -File `"$LoginScript`""
+    Set-ItemProperty -Path $LoginReg -Name "$Prefixo-fontes" -Value $comando
+}
+
+function Remover-Do-Login {
+    Remove-ItemProperty -Path $LoginReg -Name "$Prefixo-fontes" -ErrorAction SilentlyContinue
+    Remove-Item $LoginScript -ErrorAction SilentlyContinue
 }
 
 # Registros de fonte que o tema criou: os que apontam pros arquivos dele (e os "bytecode-themes *" antigos).
@@ -127,11 +152,13 @@ function Aplicar-Fontes {
     if (-not (Test-Path $origem)) { return }
     Passo 'Fontes'
     New-Item -ItemType Directory -Force -Path $FontesDir | Out-Null
-    # versões antigas do script registravam com o prefixo do tema
-    foreach ($p in @(Registros-Das-Fontes | Where-Object { $_.Name -like "$Prefixo *" })) { Remove-ItemProperty -Path $FontesReg -Name $p.Name }
+    # registros que o tema já fez antes (inclusive os com o prefixo de versões antigas) são refeitos do zero
+    foreach ($p in @(Registros-Das-Fontes)) { Remove-ItemProperty -Path $FontesReg -Name $p.Name }
+    $instaladas = @()
     foreach ($ttf in Get-ChildItem $origem -Filter *.ttf) {
         $destino = Join-Path $FontesDir $ttf.Name
         if (-not (Test-Path $destino)) { Copy-Item $ttf.FullName $destino }
+        $instaladas += $destino
         $nome = Nome-Da-Fonte $destino
         # a mesma fonte já instalada por você, de outro arquivo, fica como está
         $atual = (Get-ItemProperty $FontesReg).$nome
@@ -140,11 +167,14 @@ function Aplicar-Fontes {
         [PcUtils.Win]::AddFontResource($destino) | Out-Null
         Ok $ttf.BaseName
     }
+    Instalar-No-Login $instaladas
+    Ok 'tarefa de login: carrega as fontes ao entrar no Windows'
     Avisar-Fontes
 }
 
 function Reverter-Fontes {
     Passo 'Fontes'
+    Remover-Do-Login
     foreach ($p in @(Registros-Das-Fontes)) {
         [PcUtils.Win]::RemoveFontResource($p.Value) | Out-Null
         Remove-ItemProperty -Path $FontesReg -Name $p.Name

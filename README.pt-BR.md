@@ -41,7 +41,7 @@
 | Tela de bloqueio | A cena do papel de parede, parada, com um comando a caráter (`chmod 000 ./this-pc`), aplicada pela API do Windows. Com o Destaque do Windows ligado, o script abre as Configurações para você escolher Imagem. O `-Reverter` devolve a imagem anterior; Destaque do Windows ou apresentação de slides precisam ser escolhidos de novo nas Configurações. |
 | Windows Terminal | Esquema de cores, tema das abas, JetBrains Mono, a cidade de pixel no fundo e um perfil de Git Bash. |
 | Shells | Prompt de duas linhas no PowerShell, no Git Bash e no bash do WSL, e cores de sintaxe da marca no PowerShell. |
-| Fontes | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk e JetBrains Mono, instaladas só para o seu usuário. |
+| Fontes | Pixelify Sans, Departure Mono, Silkscreen, Space Grotesk e JetBrains Mono, instaladas só para o seu usuário. Uma tarefa de login (`HKCU\...\Run`, sem administrador) carrega as fontes toda vez que você entra no Windows; o `-Reverter` a remove. |
 
 Os detalhes:
 
